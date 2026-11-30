@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { products, categories } from '../../data/mockData'
+import { getProductImage, DEFAULT_PRODUCT_PLACEHOLDER } from '../../data/productImageMap'
 
 export const SearchBar = ({ placeholder = 'Search by SKU, product name, or brand...' }) => {
   const [query, setQuery] = useState('')
@@ -35,12 +36,25 @@ export const SearchBar = ({ placeholder = 'Search by SKU, product name, or brand
       const q = query.toLowerCase()
       const filtered = products.filter((product) => {
         const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory
-        const matchesQuery = 
-          product.title.toLowerCase().includes(q) ||
-          product.sku.toLowerCase().includes(q) ||
-          product.brand.toLowerCase().includes(q) ||
-          (product.specifications.material && product.specifications.material.toLowerCase().includes(q)) ||
-          (product.specifications.finish && product.specifications.finish.toLowerCase().includes(q))
+        let matchesQuery = true
+        if (q.trim()) {
+          const queryWords = q.replace(/[()]/g, '').split(/\s+/).filter(Boolean)
+          const titleLower = product.title.toLowerCase()
+          const skuLower = product.sku.toLowerCase()
+          const brandLower = product.brand.toLowerCase()
+          const materialLower = (product.specifications.material || '').toLowerCase()
+          const finishLower = (product.specifications.finish || '').toLowerCase()
+          
+          matchesQuery = queryWords.every((word) => {
+            return (
+              titleLower.includes(word) ||
+              skuLower.includes(word) ||
+              brandLower.includes(word) ||
+              materialLower.includes(word) ||
+              finishLower.includes(word)
+            )
+          })
+        }
         
         return matchesCategory && matchesQuery
       })
@@ -135,9 +149,13 @@ export const SearchBar = ({ placeholder = 'Search by SKU, product name, or brand
                   className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-high transition-colors text-left w-full border-b border-outline-variant last:border-0"
                 >
                   <img
-                    src={product.imageSrc}
-                    alt=""
+                    src={getProductImage(product.id, product.imageSrc)}
+                    alt={product.title || ''}
                     className="w-10 h-10 object-cover rounded bg-gray-100 flex-shrink-0"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null
+                      e.currentTarget.src = DEFAULT_PRODUCT_PLACEHOLDER
+                    }}
                   />
                   <div className="flex-grow overflow-hidden">
                     <div className="text-xs font-semibold text-text-dark truncate">
@@ -149,8 +167,8 @@ export const SearchBar = ({ placeholder = 'Search by SKU, product name, or brand
                       <span className="capitalize">{product.brand}</span>
                     </div>
                   </div>
-                  <div className="text-xs font-bold text-primary flex-shrink-0">
-                    ${product.price.toFixed(2)}
+                  <div className="text-[11px] font-bold text-secondary flex-shrink-0 bg-secondary/10 px-2 py-0.5 rounded">
+                    Inquire
                   </div>
                 </button>
               ))}

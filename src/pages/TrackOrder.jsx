@@ -27,9 +27,9 @@ export const TrackOrder = () => {
         id,
         email: mail,
         date: '2026-07-10',
-        shippingAddress: '123 Main St, Detroit, MI 48201',
-        courier: 'UPS Ground',
-        trackingNumber: '1Z999AA10123456784',
+        shippingAddress: 'Bailey Road, Patna, Bihar 800001',
+        courier: 'Delhivery Express Logistics',
+        trackingNumber: 'DEL999AA10123456784',
         steps: [
           { name: 'Order Registered & Verified', date: 'July 10, 08:30 AM', status: 'done' },
           { name: 'Warehouse Picked & Inspected', date: 'July 10, 11:15 AM', status: 'done' },
@@ -131,7 +131,7 @@ export const TrackOrder = () => {
 
             <div className="text-xs text-text-muted space-y-1">
               <p><strong>Shipping Destination Address:</strong> {trackResult.shippingAddress}</p>
-              <p className="text-[11px]">Need delivery redirect? Connect with courier helpline or call our customer desk at 1-800-234-5677.</p>
+              <p className="text-[11px]">Need delivery redirect? Connect with courier helpline or message our WhatsApp support desk at <a href="https://wa.me/919955556049" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">+91 99555 56049</a>.</p>
             </div>
           </div>
         )}

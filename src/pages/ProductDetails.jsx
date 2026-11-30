@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { products, reviews } from '../data/mockData'
+import { getProductImage, DEFAULT_PRODUCT_PLACEHOLDER } from '../data/productImageMap'
 import { useCartStore } from '../store/useCartStore'
 import { useUserStore } from '../store/useUserStore'
 import { Rating } from '../components/common/Rating'
@@ -52,7 +53,7 @@ export const ProductDetails = () => {
   const handleAddBundleToCart = () => {
     // Add primary product
     addToCart(product, qty)
-    
+
     // Add selected companions
     companions.forEach((comp) => {
       if (selectedCompanions[comp.id]) {
@@ -64,18 +65,13 @@ export const ProductDetails = () => {
 
   const isWishlisted = wishlistItems.includes(product.id)
 
-  // Calculate bundle total price
-  const bundleTotalPrice = product.price + companions.reduce((acc, comp) => {
-    return acc + (selectedCompanions[comp.id] ? comp.price : 0)
-  }, 0)
-
   // Filter reviews
   const productReviews = reviews.filter((r) => r.productId === product.id)
 
   return (
     <div className="w-full bg-background py-12">
       <div className="w-full max-w-[1320px] mx-auto px-10">
-        
+
         {/* Breadcrumbs */}
         <div className="flex items-center gap-2 text-xs text-text-muted mb-8 uppercase tracking-wider font-semibold">
           <button onClick={() => navigate('/')} className="hover:text-secondary">Home</button>
@@ -87,13 +83,17 @@ export const ProductDetails = () => {
 
         {/* Main Details Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-12">
-          
+
           {/* Left Column: Product Image Gallery */}
           <div className="lg:col-span-6 bg-surface-lowest border border-outline-variant rounded-[16px] overflow-hidden p-6 sm:p-10 flex items-center justify-center h-[340px] sm:h-[480px] shadow-sm">
             <img
-              src={product.imageSrc}
+              src={getProductImage(product.id, product.imageSrc)}
               alt={`High-resolution photo of ${product.title}`}
               className="max-h-full max-w-full object-contain rounded-[10px] filter drop-shadow"
+              onError={(e) => {
+                e.currentTarget.onerror = null
+                e.currentTarget.src = DEFAULT_PRODUCT_PLACEHOLDER
+              }}
             />
           </div>
 
@@ -134,12 +134,16 @@ export const ProductDetails = () => {
               <span className="text-xs text-text-muted">({product.reviewCount} customer reviews)</span>
             </div>
 
-            {/* Pricing Section */}
-            <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-extrabold text-primary">${product.price.toFixed(2)}</span>
-              {product.originalPrice && (
-                <span className="text-base text-text-muted line-through">${product.originalPrice.toFixed(2)}</span>
-              )}
+            {/* Store Quotation and Availability Status */}
+            <div className="flex flex-wrap items-center gap-3 py-1">
+              <span className="text-xs font-bold text-secondary flex items-center gap-1.5 bg-secondary/10 px-3 py-1.5 rounded-full border border-secondary/20">
+                <span className="material-symbols-outlined text-base">price_check</span>
+                Direct Wholesale & Retail Pricing on Inquiry
+              </span>
+              <span className="text-xs font-semibold text-green-600 flex items-center gap-1">
+                <span className="material-symbols-outlined text-sm">check_circle</span>
+                In-Stock at Patna Showroom
+              </span>
             </div>
 
             {/* Description intro */}
@@ -188,12 +192,23 @@ export const ProductDetails = () => {
                   className="flex-grow"
                   onClick={handleAddToCart}
                 />
+                <a
+                  href={`https://wa.me/919955556049?text=${encodeURIComponent(`Hello Maa Sharde Store! I want to inquire about: ${product.title} (SKU: ${product.sku})`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-[10px] flex items-center justify-center gap-1.5 font-bold text-xs transition-colors shadow-sm cursor-pointer"
+                  title="Inquire about this product on WhatsApp"
+                >
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.04 20.16C10.66 20.16 9.3 19.8 8.1 19.08L7.81 18.91L4.69 19.73L5.52 16.69L5.33 16.39C4.54 15.13 4.12 13.54 4.12 11.91C4.12 7.37 7.82 3.67 12.05 3.67ZM8.83 7.34C8.64 7.34 8.33 7.41 8.08 7.68C7.83 7.95 7.13 8.61 7.13 9.95C7.13 11.29 8.1 12.59 8.24 12.78C8.38 12.97 10.15 15.7 12.87 16.87C13.52 17.15 14.02 17.31 14.42 17.44C15.07 17.65 15.66 17.62 16.13 17.55C16.65 17.47 17.73 16.9 17.96 16.26C18.19 15.62 18.19 15.06 18.12 14.95C18.05 14.84 17.86 14.77 17.58 14.63C17.3 14.49 15.91 13.81 15.65 13.72C15.39 13.63 15.2 13.58 15.01 13.86C14.82 14.14 14.28 14.77 14.12 14.95C13.96 15.14 13.8 15.16 13.52 15.02C13.24 14.88 12.35 14.59 11.29 13.64C10.47 12.91 9.91 12.01 9.75 11.73C9.59 11.45 9.73 11.3 9.87 11.16C10 11.03 10.16 10.82 10.3 10.66C10.44 10.5 10.49 10.38 10.58 10.2C10.67 10.02 10.62 9.86 10.55 9.72C10.48 9.58 9.92 8.21 9.69 7.65C9.46 7.11 9.23 7.18 9.06 7.18C8.9 7.18 8.83 7.34 8.83 7.34Z" />
+                  </svg>
+                  <span className="hidden sm:inline">WhatsApp</span>
+                </a>
                 <button
                   onClick={() => toggleWishlistItem(product.id)}
                   aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                  className={`p-3.5 border border-outline-variant rounded-[10px] hover:bg-red-50 hover:text-red-500 transition-colors flex items-center justify-center ${
-                    isWishlisted ? 'text-red-500 border-red-200 bg-red-50' : 'text-text-muted bg-white'
-                  }`}
+                  className={`p-3.5 border border-outline-variant rounded-[10px] hover:bg-red-50 hover:text-red-500 transition-colors flex items-center justify-center ${isWishlisted ? 'text-red-500 border-red-200 bg-red-50' : 'text-text-muted bg-white'
+                    }`}
                 >
                   <span className="material-symbols-outlined" style={{ fontVariationSettings: isWishlisted ? "'FILL' 1" : "'FILL' 0" }}>
                     favorite
@@ -226,11 +241,10 @@ export const ProductDetails = () => {
               {companions.map((comp) => (
                 <label
                   key={comp.id}
-                  className={`flex items-start gap-3 p-3 border rounded-[10px] cursor-pointer transition-all duration-200 ${
-                    selectedCompanions[comp.id]
+                  className={`flex items-start gap-3 p-3 border rounded-[10px] cursor-pointer transition-all duration-200 ${selectedCompanions[comp.id]
                       ? 'border-primary bg-surface-high/20'
                       : 'border-outline-variant bg-white hover:border-gray-400'
-                  }`}
+                    }`}
                 >
                   <input
                     type="checkbox"
@@ -246,20 +260,20 @@ export const ProductDetails = () => {
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-text-dark truncate">{comp.title}</p>
                     <p className="text-[10px] text-text-muted mt-0.5">SKU: {comp.sku}</p>
-                    <p className="text-xs font-bold text-primary mt-1">${comp.price.toFixed(2)}</p>
+                    <p className="text-[11px] font-semibold text-secondary mt-1">Available in Stock</p>
                   </div>
                 </label>
               ))}
             </div>
 
-            {/* Total pricing and bundle add CTA */}
+            {/* Bundle add CTA */}
             <div className="bg-gray-50 border border-outline-variant rounded-[10px] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-center sm:text-left">
-                <p className="text-xs text-text-muted">Total Bundle Price ({1 + Object.values(selectedCompanions).filter(Boolean).length} items):</p>
-                <p className="text-xl font-extrabold text-primary">${bundleTotalPrice.toFixed(2)}</p>
+                <p className="text-xs font-semibold text-text-dark">Bundle Selection ({1 + Object.values(selectedCompanions).filter(Boolean).length} items selected)</p>
+                <p className="text-xs text-text-muted mt-0.5">Get matched fittings and connection hoses together.</p>
               </div>
               <Button
-                label="Add Installation Bundle to Cart"
+                label="Add Installation Bundle to Inquiry"
                 variant="primary"
                 size="md"
                 icon="library_add"
@@ -275,17 +289,15 @@ export const ProductDetails = () => {
           <div className="flex border-b border-outline-variant bg-gray-50">
             <button
               onClick={() => setActiveTab('specs')}
-              className={`px-6 py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors border-r border-outline-variant ${
-                activeTab === 'specs' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
-              }`}
+              className={`px-6 py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors border-r border-outline-variant ${activeTab === 'specs' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
+                }`}
             >
               Technical Specifications
             </button>
             <button
               onClick={() => setActiveTab('reviews')}
-              className={`px-6 py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors ${
-                activeTab === 'reviews' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
-              }`}
+              className={`px-6 py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors ${activeTab === 'reviews' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
+                }`}
             >
               Customer Reviews ({productReviews.length})
             </button>

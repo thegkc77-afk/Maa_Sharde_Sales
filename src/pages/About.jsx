@@ -4,7 +4,7 @@ export const About = () => {
   return (
     <div className="w-full bg-background py-16">
       <div className="w-full max-w-[900px] mx-auto px-10">
-        
+
         {/* Title */}
         <div className="text-center mb-12">
           <span className="text-xs font-extrabold text-secondary uppercase tracking-widest leading-none">
@@ -19,7 +19,7 @@ export const About = () => {
         {/* Narrative */}
         <div className="bg-white border border-outline-variant rounded-[16px] p-8 sm:p-10 shadow-sm space-y-6 text-sm text-text-muted leading-relaxed">
           <p>
-            Founded in 1998, <strong>Maa Sharde Plumbing Supply</strong> has grown from a local physical trade showroom in Detroit to a nationwide B2C and Pro-contractor eCommerce distribution hub. We have spent over two decades serving homeowners and independent handymen with commercial-grade fixtures and plumbing systems.
+            Founded in 2018, <strong>Maa Sharde Plumbing Supply</strong> has grown from a local physical trade showroom in Detroit to a nationwide B2C and Pro-contractor eCommerce distribution hub. We have spent over two decades serving homeowners and independent handymen with commercial-grade fixtures and plumbing systems.
           </p>
 
           <p>
@@ -50,7 +50,7 @@ export const About = () => {
           <h3 className="text-base font-bold text-text-dark mt-6 border-b border-outline-variant pb-2">
             Why Choose Plumbers Supply Pro?
           </h3>
-          
+
           <ul className="list-disc pl-5 space-y-2 mt-4">
             <li><strong>Technical Facet Search</strong>: Filter inventory by diameter, pressure ratings, materials (PEX, copper, brass), and joint configurations (NPT vs Sweat).</li>
             <li><strong>Pro Contractor Accounts</strong>: Register with your Tax Exemption Certificate to instantly waive regional sales tax and unlock commercial credit lines.</li>

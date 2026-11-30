@@ -231,7 +231,7 @@ export const Checkout = () => {
                         <p className="font-bold text-text-dark truncate">{item.title}</p>
                         <p className="text-[10px] text-text-muted mt-0.5">Qty: {item.quantity}</p>
                       </div>
-                      <span className="font-semibold text-primary">${(item.price * item.quantity).toFixed(2)}</span>
+                      <span className="font-semibold text-primary">₹{(item.price * item.quantity).toFixed(2)}</span>
                     </div>
                   ))}
                 </div>
@@ -241,18 +241,18 @@ export const Checkout = () => {
                 <div className="space-y-2 text-xs text-text-muted">
                   <div className="flex justify-between">
                     <span>Subtotal:</span>
-                    <span className="font-bold text-text-dark">${cartSubtotal.toFixed(2)}</span>
+                    <span className="font-bold text-text-dark">₹{cartSubtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Fulfillment ({fulfillmentType === 'pickup' ? 'Pickup' : 'Shipping'}):</span>
                     <span className="font-bold text-text-dark">
-                      {shippingFee === 0 ? 'FREE' : `$${shippingFee.toFixed(2)}`}
+                      {shippingFee === 0 ? 'FREE' : `₹${shippingFee.toFixed(2)}`}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Sales Tax (6%):</span>
+                    <span>Sales Tax (GST):</span>
                     <span className={`font-bold ${taxId ? 'line-through text-green-600' : 'text-text-dark'}`}>
-                      ${estimatedTax.toFixed(2)}
+                      ₹{estimatedTax.toFixed(2)}
                     </span>
                   </div>
                 </div>
@@ -261,7 +261,7 @@ export const Checkout = () => {
 
                 <div className="flex justify-between text-sm items-baseline">
                   <span className="font-bold text-text-dark">Order Total:</span>
-                  <span className="font-extrabold text-primary text-base">${totalAmount.toFixed(2)}</span>
+                  <span className="font-extrabold text-primary text-base">₹{totalAmount.toFixed(2)}</span>
                 </div>
 
                 <Button

@@ -11,7 +11,7 @@ export const TopAppBar = () => {
             <span className="material-symbols-outlined text-sm text-secondary">
               local_shipping
             </span>
-            <span>Free Shipping on Orders over $150</span>
+            <span>Free Shipping on Orders</span>
           </div>
           <span className="text-gray-600 hidden md:inline">|</span>
           <div className="hidden md:flex items-center gap-1.5">

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="filter_white" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="ro_blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="40%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <filter id="ro_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#ro_shadow)">
+    <!-- Top RO Membrane Vessel -->
+    <rect x="150" y="140" width="300" height="50" rx="25" fill="url(#ro_blue)" stroke="#0284C7"/>
+    <text x="300" y="171" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5-STAGE HIGH FLOW RO MEMBRANE</text>
+    
+    <!-- Filter Manifold Bracket -->
+    <rect x="160" y="190" width="280" height="30" rx="6" fill="#334155"/>
+    
+    <!-- 3 Vertical Filter Housing Canisters -->
+    <!-- Canister 1: Sediment -->
+    <rect x="175" y="220" width="70" height="220" rx="14" fill="url(#filter_white)" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="170" y="220" width="80" height="30" rx="6" fill="#0284C7"/>
+    <text x="210" y="320" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" transform="rotate(-90 210 320)">5 MICRON SEDIMENT</text>
+    
+    <!-- Canister 2: Carbon Block -->
+    <rect x="265" y="220" width="70" height="220" rx="14" fill="url(#filter_white)" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="260" y="220" width="80" height="30" rx="6" fill="#0284C7"/>
+    <text x="300" y="320" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" transform="rotate(-90 300 320)">ACTIVATED CARBON</text>
+    
+    <!-- Canister 3: Post Carbon -->
+    <rect x="355" y="220" width="70" height="220" rx="14" fill="url(#filter_white)" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="350" y="220" width="80" height="30" rx="6" fill="#0284C7"/>
+    <text x="390" y="320" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" transform="rotate(-90 390 320)">POST POLISHING FILTER</text>
+    
+    <!-- Interconnecting Tubing -->
+    <path d="M210 190 L210 165 L260 165" stroke="#38BDF8" stroke-width="4" fill="none"/>
+    <path d="M300 190 L300 165 L340 165" stroke="#38BDF8" stroke-width="4" fill="none"/>
+    <path d="M390 190 L390 165 L440 165" stroke="#38BDF8" stroke-width="4" fill="none"/>
+    
+    <!-- Chrome Faucet Spout icon -->
+    <path d="M470 300 C470 200, 520 200, 520 260 L520 280" stroke="#94A3B8" stroke-width="6" fill="none"/>
+  </g>
+</svg>

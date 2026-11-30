@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hh_chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <filter id="hh_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#hh_shadow)">
+    <!-- Multi-Flow Handset Wand Head -->
+    <circle cx="280" cy="180" r="70" fill="url(#hh_chrome)" stroke="#94A3B8" stroke-width="2"/>
+    <circle cx="280" cy="180" r="54" fill="#0F172A"/>
+    <!-- Nozzle Rings -->
+    <circle cx="280" cy="180" r="16" fill="#38BDF8"/>
+    <circle cx="280" cy="180" r="32" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 6" fill="none"/>
+    <circle cx="280" cy="180" r="46" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 6" fill="none"/>
+    
+    <!-- Mode Click Clicker Clicker Tab -->
+    <path d="M220 140 L205 130 L215 120 Z" fill="url(#hh_chrome)" stroke="#64748B"/>
+    
+    <!-- Ergonomic Handle Wand -->
+    <path d="M266 245 L260 410 L290 410 L294 245 Z" fill="url(#hh_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Flexible Metallic Spiral Hose Segment -->
+    <path d="M275 410 C275 490, 420 490, 420 380 C420 280, 480 320, 480 440" stroke="#94A3B8" stroke-width="16" fill="none"/>
+    <path d="M275 410 C275 490, 420 490, 420 380 C420 280, 480 320, 480 440" stroke="#E2E8F0" stroke-width="12" stroke-dasharray="3 3" fill="none"/>
+  </g>
+</svg>

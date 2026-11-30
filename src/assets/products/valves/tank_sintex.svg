@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tk_poly" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="35%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <filter id="tk_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#tk_shadow)">
+    <!-- Top Threaded Inspection Lid Cover (Black) -->
+    <ellipse cx="300" cy="120" rx="90" ry="24" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <rect x="230" y="110" width="140" height="25" rx="4" fill="#1E293B"/>
+    <ellipse cx="300" cy="110" rx="70" ry="16" fill="#334155"/>
+    <!-- Lid Grips -->
+    <line x1="270" y1="106" x2="330" y2="106" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Cylindrical Main Tank Body with Molded Ribs -->
+    <rect x="140" y="135" width="320" height="340" rx="40" fill="url(#tk_poly)" stroke="#64748B" stroke-width="2"/>
+    
+    <!-- Circumferential Reinforcement Hoop Ribs -->
+    <g stroke="#94A3B8" stroke-width="4" fill="none">
+      <path d="M140 200 Q300 240, 460 200"/>
+      <path d="M140 270 Q300 310, 460 270"/>
+      <path d="M140 340 Q300 380, 460 340"/>
+      <path d="M140 410 Q300 450, 460 410"/>
+    </g>
+    
+    <!-- Brand Stamping Badge -->
+    <rect x="200" y="220" width="200" height="40" rx="6" fill="#0284C7"/>
+    <text x="300" y="246" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="900" fill="#FFFFFF" letter-spacing="2">SINTEX</text>
+    
+    <!-- Specs Text -->
+    <text x="300" y="295" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">4-LAYER ANTIBACTERIAL</text>
+    <text x="300" y="320" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="extrabold" fill="#0284C7">1000 LITRES</text>
+    
+    <!-- Bottom Threaded Brass Tank Connector Spigot (Bottom Right) -->
+    <rect x="440" y="420" width="35" height="24" rx="2" fill="#D97706" stroke="#78350F"/>
+  </g>
+</svg>

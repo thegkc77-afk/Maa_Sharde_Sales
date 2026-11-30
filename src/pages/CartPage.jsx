@@ -2,6 +2,7 @@ import React from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useCartStore } from '../store/useCartStore'
 import { Button } from '../components/common/Button'
+import { getProductImage, DEFAULT_PRODUCT_PLACEHOLDER } from '../data/productImageMap'
 
 export const CartPage = () => {
   const navigate = useNavigate()
@@ -58,9 +59,13 @@ export const CartPage = () => {
                     {/* Item Details */}
                     <div className="flex items-center gap-4 w-full sm:w-1/2">
                       <img
-                        src={item.imageSrc}
-                        alt=""
+                        src={getProductImage(item.id, item.imageSrc)}
+                        alt={item.title || ''}
                         className="w-16 h-16 object-cover rounded-[10px] bg-gray-50 border border-outline-variant flex-shrink-0"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null
+                          e.currentTarget.src = DEFAULT_PRODUCT_PLACEHOLDER
+                        }}
                       />
                       <div className="min-w-0">
                         <Link
@@ -95,7 +100,7 @@ export const CartPage = () => {
 
                       <div className="text-right min-w-[70px]">
                         <p className="text-xs text-text-muted">Total:</p>
-                        <p className="text-sm font-bold text-primary">${(item.price * item.quantity).toFixed(2)}</p>
+                        <p className="text-sm font-bold text-primary">₹{(item.price * item.quantity).toFixed(2)}</p>
                       </div>
 
                       <button
@@ -120,19 +125,19 @@ export const CartPage = () => {
 
                 <div className="flex justify-between text-xs text-text-muted">
                   <span>Subtotal:</span>
-                  <span className="font-bold text-text-dark">${cartSubtotal.toFixed(2)}</span>
+                  <span className="font-bold text-text-dark">₹{cartSubtotal.toFixed(2)}</span>
                 </div>
 
                 <div className="flex justify-between text-xs text-text-muted">
                   <span>Shipping:</span>
                   <span className="font-bold text-text-dark">
-                    {shippingFee === 0 ? 'FREE' : `$${shippingFee.toFixed(2)}`}
+                    {shippingFee === 0 ? 'FREE' : `₹${shippingFee.toFixed(2)}`}
                   </span>
                 </div>
 
                 {shippingFee > 0 && (
                   <div className="text-[10px] bg-surface-high text-primary p-2.5 rounded-[6px] font-semibold text-center border border-outline-variant/30 leading-normal">
-                    Add ${(150 - cartSubtotal).toFixed(2)} more to qualify for Free Shipping!
+                    Add ₹{(150 - cartSubtotal).toFixed(2)} more to qualify for Free Shipping!
                   </div>
                 )}
 
@@ -145,7 +150,7 @@ export const CartPage = () => {
 
                 <div className="flex justify-between text-sm">
                   <span className="font-bold text-text-dark">Estimated Total:</span>
-                  <span className="font-extrabold text-primary text-base">${totalAmount.toFixed(2)}</span>
+                  <span className="font-extrabold text-primary text-base">₹{totalAmount.toFixed(2)}</span>
                 </div>
 
                 <Button

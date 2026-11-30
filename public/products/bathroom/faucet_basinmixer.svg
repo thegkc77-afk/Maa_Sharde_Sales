@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bm_chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <filter id="bm_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#bm_shadow)">
+    <!-- Base Mounting Ring -->
+    <ellipse cx="250" cy="450" rx="42" ry="12" fill="url(#bm_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Forward Slanted Heavy Brass Solid Monobloc Body -->
+    <path d="M225 450 L275 450 L310 240 L250 240 Z" fill="url(#bm_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Integrated Waterfall / Foam Spout -->
+    <path d="M280 280 L400 320 L395 345 L275 320 Z" fill="url(#bm_chrome)" stroke="#94A3B8"/>
+    <ellipse cx="395" cy="333" rx="10" ry="8" fill="#0F172A"/>
+    
+    <!-- Top Single Lever Joystick Handle -->
+    <rect x="255" y="215" width="50" height="24" rx="4" fill="url(#bm_chrome)" stroke="#94A3B8"/>
+    <path d="M240 215 L360 170 L365 185 L245 228 Z" fill="url(#bm_chrome)" stroke="#94A3B8"/>
+    <!-- Red & Blue Dot Indicator -->
+    <circle cx="280" cy="225" r="3.5" fill="#EF4444"/>
+    <circle cx="290" cy="225" r="3.5" fill="#3B82F6"/>
+  </g>
+</svg>

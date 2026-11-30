@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useUserStore } from '../store/useUserStore'
 import { useCartStore } from '../store/useCartStore'
 import { products } from '../data/mockData'
+import { getProductImage, DEFAULT_PRODUCT_PLACEHOLDER } from '../data/productImageMap'
 import { Input } from '../components/common/FormControls'
 import { Button } from '../components/common/Button'
 
@@ -254,7 +255,7 @@ export const Account = () => {
                       <div className="flex items-center gap-6">
                         <div className="text-right">
                           <p className="text-xs text-text-muted">Amount Paid:</p>
-                          <p className="text-sm font-bold text-primary">${inv.total.toFixed(2)}</p>
+                          <p className="text-sm font-bold text-primary">₹{inv.total.toFixed(2)}</p>
                         </div>
                         <button
                           type="button"
@@ -347,14 +348,18 @@ export const Account = () => {
                     {wishlistedProducts.map((p) => (
                       <div key={p.id} className="border border-outline-variant rounded-[10px] p-4 flex gap-3">
                         <img
-                          src={p.imageSrc}
-                          alt=""
+                          src={getProductImage(p.id, p.imageSrc)}
+                          alt={p.title || ''}
                           className="w-12 h-12 object-cover rounded bg-gray-50 flex-shrink-0"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null
+                            e.currentTarget.src = DEFAULT_PRODUCT_PLACEHOLDER
+                          }}
                         />
                         <div className="min-w-0 flex-grow">
                           <p className="text-xs font-bold text-text-dark truncate">{p.title}</p>
                           <p className="text-[10px] text-text-muted mt-0.5">SKU: {p.sku}</p>
-                          <p className="text-xs font-extrabold text-primary mt-1">${p.price.toFixed(2)}</p>
+                          <p className="text-xs font-extrabold text-primary mt-1">₹{p.price.toFixed(2)}</p>
                         </div>
                         <div className="flex flex-col gap-2 justify-between">
                           <button

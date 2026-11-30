@@ -1,116 +1,164 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { categories } from '../../data/mockData'
+import { StickyNavBarCard } from './StickyNavBarCard'
+
+const navCategories = [
+  { id: 'kitchen', label: 'Kitchen' },
+  { id: 'bathroom', label: 'Bathroom' },
+  { id: 'pipes', label: 'Pipes & Fittings' },
+  { id: 'valves', label: 'Valves' },
+  { id: 'tools', label: 'Accessories' }
+]
 
 export const StickyNavBar = () => {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false)
-  const menuRef = useRef(null)
+  const [activeCategory, setActiveCategory] = useState(null)
+  const [isPinned, setIsPinned] = useState(false)
+  const navRef = useRef(null)
+  const hoverTimeoutRef = useRef(null)
   const navigate = useNavigate()
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
+      if (navRef.current && !navRef.current.contains(event.target)) {
         setIsMegaMenuOpen(false)
+        setActiveCategory(null)
+        setIsPinned(false)
+      }
+    }
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMegaMenuOpen(false)
+        setActiveCategory(null)
+        setIsPinned(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+    }
   }, [])
 
-  const handleCategorySelect = (catId) => {
+  const handleCategoryClick = (catId) => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
     setIsMegaMenuOpen(false)
+    setActiveCategory(null)
+    setIsPinned(false)
     navigate(`/categories/${catId}`)
   }
 
+  const handleCategoryMouseEnter = (catId) => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+    if (!isPinned && !isMegaMenuOpen) {
+      setActiveCategory(catId)
+    }
+  }
+
+  const handleCategoryMouseLeave = () => {
+    if (!isPinned) {
+      hoverTimeoutRef.current = setTimeout(() => {
+        setActiveCategory(null)
+      }, 200)
+    }
+  }
+
+  const handleClose = () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+    setIsMegaMenuOpen(false)
+    setActiveCategory(null)
+    setIsPinned(false)
+  }
+
   return (
-    <nav className="w-full bg-primary text-white sticky top-[90px] lg:top-[90px] z-20 shadow-md">
+    <nav ref={navRef} className="w-full bg-primary text-white sticky top-[90px] lg:top-[90px] z-20 shadow-md">
       <div className="w-full max-w-[1320px] mx-auto px-10 h-14 flex items-center justify-between relative">
         {/* Left: Mega Menu Trigger */}
-        <div ref={menuRef} className="h-full flex items-center">
+        <div
+          className="h-full flex items-center"
+          onMouseEnter={() => {
+            if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+            if (!isPinned) {
+              setActiveCategory(null)
+              setIsMegaMenuOpen(true)
+            }
+          }}
+          onMouseLeave={() => {
+            if (!isPinned) {
+              hoverTimeoutRef.current = setTimeout(() => {
+                setIsMegaMenuOpen(false)
+              }, 200)
+            }
+          }}
+        >
           <button
-            onClick={() => setIsMegaMenuOpen(!isMegaMenuOpen)}
-            className="flex items-center gap-2 h-full px-5 bg-secondary text-text-dark font-bold text-sm hover:bg-orange-500 transition-colors duration-200 focus:outline-none select-none"
+            onClick={() => {
+              setActiveCategory(null)
+              setIsPinned(false)
+              setIsMegaMenuOpen(prev => !prev)
+            }}
+            className="flex items-center gap-2 h-full px-5 bg-secondary text-text-dark font-bold text-sm hover:bg-orange-500 transition-colors duration-200 focus:outline-none select-none cursor-pointer"
             aria-expanded={isMegaMenuOpen}
             aria-haspopup="true"
           >
             <span className="material-symbols-outlined select-none text-xl">menu</span>
             <span>SHOP BY CATEGORY</span>
-            <span className="material-symbols-outlined select-none text-sm">
-              {isMegaMenuOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
+            <span className={`material-symbols-outlined select-none text-sm transition-transform duration-200 ${isMegaMenuOpen ? 'rotate-180' : ''}`}>
+              keyboard_arrow_down
             </span>
           </button>
 
           {/* Mega Menu Dropdown Overlay */}
           {isMegaMenuOpen && (
-            <div className="absolute left-10 top-14 w-80 bg-surface-lowest border border-outline-variant rounded-b-[10px] shadow-[0_20px_40px_rgba(0,0,0,0.18)] z-50 py-3 text-text-dark animate-fadeIn">
-              <div className="px-4 py-1.5 text-[10px] font-bold text-text-muted uppercase tracking-wider border-b border-outline-variant mb-2">
-                All Departments
-              </div>
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => handleCategorySelect(cat.id)}
-                  className="w-full flex items-center justify-between px-4 py-3 hover:bg-surface-high transition-colors text-left"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-xl select-none">
-                      {cat.icon}
-                    </span>
-                    <span className="text-sm font-semibold">{cat.name}</span>
-                  </div>
-                  <span className="material-symbols-outlined text-text-muted text-sm select-none">
-                    chevron_right
-                  </span>
-                </button>
-              ))}
-              <hr className="my-2 border-outline-variant" />
-              <button
-                onClick={() => handleCategorySelect('all')}
-                className="w-full text-center py-2 text-xs font-bold text-secondary hover:text-orange-600 transition-colors uppercase tracking-wider"
-              >
-                Browse All Products
-              </button>
-            </div>
+            <StickyNavBarCard onClose={handleClose} />
           )}
         </div>
 
-        {/* Center: Scrollable Category links */}
-        <div className="flex items-center h-full overflow-x-auto scrollbar-none gap-6 px-4 md:px-0">
-          <Link
-            to="/categories/kitchen"
-            className="text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-secondary h-full flex items-center border-b-2 border-transparent hover:border-secondary transition-all"
-          >
-            Kitchen
-          </Link>
-          <Link
-            to="/categories/bathroom"
-            className="text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-secondary h-full flex items-center border-b-2 border-transparent hover:border-secondary transition-all"
-          >
-            Bathroom
-          </Link>
-          <Link
-            to="/categories/pipes"
-            className="text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-secondary h-full flex items-center border-b-2 border-transparent hover:border-secondary transition-all"
-          >
-            Pipes & Fittings
-          </Link>
-          <Link
-            to="/categories/valves"
-            className="text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-secondary h-full flex items-center border-b-2 border-transparent hover:border-secondary transition-all"
-          >
-            Water Heaters & Valves
-          </Link>
-          <Link
-            to="/categories/tools"
-            className="text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-secondary h-full flex items-center border-b-2 border-transparent hover:border-secondary transition-all"
-          >
-            Tools & Brands
-          </Link>
+        {/* Center: Category links with Click & Hover dropdown */}
+        <div className="flex items-center h-full overflow-x-auto scrollbar-none gap-2 sm:gap-4 md:gap-6 px-2 md:px-0">
+          {navCategories.map((cat) => {
+            const isOpen = activeCategory === cat.id
+            return (
+              <div
+                key={cat.id}
+                className="relative h-full flex items-center"
+                onMouseEnter={() => handleCategoryMouseEnter(cat.id)}
+                onMouseLeave={handleCategoryMouseLeave}
+              >
+                <button
+                  type="button"
+                  onClick={() => handleCategoryClick(cat.id)}
+                  className={`text-xs font-bold uppercase tracking-wider h-full flex items-center gap-1 px-2 border-b-2 transition-all focus:outline-none select-none cursor-pointer ${
+                    isOpen
+                      ? 'text-secondary border-secondary bg-white/5'
+                      : 'text-gray-200 hover:text-secondary border-transparent hover:border-secondary'
+                  }`}
+                  aria-expanded={isOpen}
+                  aria-haspopup="true"
+                >
+                  <span>{cat.label}</span>
+                  <span className={`material-symbols-outlined text-[14px] select-none transition-transform duration-200 ${isOpen ? 'rotate-180 text-secondary' : 'text-gray-400'}`}>
+                    keyboard_arrow_down
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <StickyNavBarCard
+                    categoryId={cat.id}
+                    onClose={handleClose}
+                  />
+                )}
+              </div>
+            )
+          })}
         </div>
 
         {/* Right: Deals Link */}
         <Link
           to="/deals"
+          onClick={handleClose}
           className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-secondary hover:text-orange-400 h-full border-b-2 border-transparent hover:border-secondary transition-all"
         >
           <span className="material-symbols-outlined text-sm select-none animate-pulse">
@@ -123,3 +171,4 @@ export const StickyNavBar = () => {
   )
 }
 export default StickyNavBar
+

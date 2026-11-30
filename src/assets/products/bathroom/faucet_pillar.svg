@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pil_chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <filter id="pil_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#pil_shadow)">
+    <!-- Base Flange Ring -->
+    <ellipse cx="280" cy="460" rx="46" ry="14" fill="url(#pil_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Cast Pillar Body -->
+    <path d="M255 460 L260 260 L300 260 L305 460 Z" fill="url(#pil_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Forward Fixed Spout -->
+    <path d="M260 300 C260 260, 390 280, 420 350 L390 350 C365 310, 295 300, 295 330 Z" fill="url(#pil_chrome)" stroke="#94A3B8"/>
+    <!-- Honeycomb Aerator Tip -->
+    <ellipse cx="405" cy="350" rx="14" ry="5" fill="#0F172A" stroke="#94A3B8"/>
+    
+    <!-- Top Quarter-Turn Foam-Flow Knob Handle -->
+    <rect x="250" y="220" width="60" height="35" rx="6" fill="url(#pil_chrome)" stroke="#94A3B8"/>
+    <path d="M230 205 L330 205 L320 220 L240 220 Z" fill="url(#pil_chrome)" stroke="#94A3B8"/>
+    <circle cx="280" cy="205" r="7" fill="#3B82F6"/>
+  </g>
+</svg>

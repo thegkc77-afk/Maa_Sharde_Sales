@@ -25,9 +25,6 @@ export const CategoryCard = ({
           <span className="text-xs sm:text-sm font-bold text-text-dark group-hover:text-secondary transition-colors duration-150">
             {title}
           </span>
-          {itemCount !== undefined && (
-            <span className="text-[10px] text-text-muted mt-0.5">{itemCount} items</span>
-          )}
         </div>
       </button>
     )
@@ -36,23 +33,23 @@ export const CategoryCard = ({
   return (
     <button
       onClick={onClick}
-      className="group relative w-full h-[180px] rounded-[10px] overflow-hidden shadow-sm hover:shadow-md border border-outline-variant flex items-end justify-start text-left focus:outline-none select-none bg-gray-900"
+      className="group relative w-full h-[190px] rounded-[12px] overflow-hidden shadow-sm hover:shadow-lg border border-outline-variant flex items-end justify-start text-left focus:outline-none select-none bg-surface-high cursor-pointer transition-all duration-300"
     >
       <img
         src={imageSrc}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-50 transition-all duration-300"
+        alt={title}
+        className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
         loading="lazy"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent z-10" />
       
-      <div className="relative p-5 z-20 flex flex-col gap-0.5">
-        <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-secondary transition-colors duration-150">
+      <div className="relative p-5 z-20 flex items-center justify-between gap-2 w-full">
+        <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-secondary transition-colors duration-150 leading-tight">
           {title}
         </h3>
-        {itemCount !== undefined && (
-          <span className="text-[11px] text-gray-300 font-semibold uppercase tracking-wider">{itemCount} Products</span>
-        )}
+        <span className="material-symbols-outlined text-sm text-secondary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 flex-shrink-0">
+          arrow_forward
+        </span>
       </div>
     </button>
   )

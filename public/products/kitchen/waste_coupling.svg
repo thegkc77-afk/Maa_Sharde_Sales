@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="wc_ss" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="wc_brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="40%" stop-color="#FDE68A"/>
+      <stop offset="70%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <filter id="wc_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#wc_shadow)">
+    <!-- Stainless Steel Flange Lip (4-inch Top) -->
+    <ellipse cx="300" cy="180" rx="160" ry="40" fill="url(#wc_ss)" stroke="#94A3B8" stroke-width="2"/>
+    <ellipse cx="300" cy="180" rx="120" ry="28" fill="#1E293B"/>
+    
+    <!-- Deep Strainer Basket Insert -->
+    <ellipse cx="300" cy="180" rx="90" ry="20" fill="url(#wc_ss)" stroke="#CBD5E1"/>
+    <!-- Basket Perforations -->
+    <circle cx="300" cy="180" r="10" fill="#0F172A"/>
+    <circle cx="260" cy="180" r="6" fill="#0F172A"/>
+    <circle cx="340" cy="180" r="6" fill="#0F172A"/>
+    <circle cx="280" cy="174" r="5" fill="#0F172A"/>
+    <circle cx="320" cy="174" r="5" fill="#0F172A"/>
+    
+    <!-- Center Lift Handle Pin -->
+    <rect x="296" y="140" width="8" height="40" rx="4" fill="url(#wc_ss)" stroke="#475569"/>
+    <circle cx="300" cy="136" r="12" fill="url(#wc_ss)" stroke="#475569"/>
+    
+    <!-- Black Rubber Gasket Collar -->
+    <rect x="200" y="210" width="200" height="24" rx="4" fill="#0F172A"/>
+    
+    <!-- Lower Threaded Brass / SS Body -->
+    <rect x="210" y="234" width="180" height="150" fill="url(#wc_brass)" stroke="#B45309" stroke-width="1.5"/>
+    <!-- Thread Ridges -->
+    <line x1="210" y1="260" x2="390" y2="260" stroke="#92400E" stroke-width="3"/>
+    <line x1="210" y1="285" x2="390" y2="285" stroke="#92400E" stroke-width="3"/>
+    <line x1="210" y1="310" x2="390" y2="310" stroke="#92400E" stroke-width="3"/>
+    <line x1="210" y1="335" x2="390" y2="335" stroke="#92400E" stroke-width="3"/>
+    <line x1="210" y1="360" x2="390" y2="360" stroke="#92400E" stroke-width="3"/>
+    
+    <!-- Bottom Tailpiece Nut -->
+    <path d="M190 384 L410 384 L390 430 L210 430 Z" fill="url(#wc_brass)" stroke="#78350F" stroke-width="2"/>
+  </g>
+</svg>

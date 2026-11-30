@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gi_zinc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="25%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="80%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="gi_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#gi_shadow)">
+    <!-- Heavy Galvanized Iron Pipe 1 (Top) -->
+    <g transform="translate(50, 180)">
+      <rect x="0" y="0" width="480" height="64" rx="4" fill="url(#gi_zinc)" stroke="#475569" stroke-width="2"/>
+      <!-- Blue Band Indicator for Medium Class B -->
+      <rect x="360" y="0" width="24" height="64" fill="#2563EB"/>
+      <!-- Threaded End on Left -->
+      <g stroke="#334155" stroke-width="3">
+        <line x1="10" y1="0" x2="10" y2="64"/>
+        <line x1="20" y1="0" x2="20" y2="64"/>
+        <line x1="30" y1="0" x2="30" y2="64"/>
+        <line x1="40" y1="0" x2="40" y2="64"/>
+      </g>
+      <!-- Stamping -->
+      <text x="70" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A" letter-spacing="1.5">TATA PIPES IS:1239 MEDIUM CLASS B (1.5 INCH / 40MM NB)</text>
+      <ellipse cx="480" cy="32" rx="14" ry="32" fill="#475569"/>
+      <ellipse cx="480" cy="32" rx="10" ry="24" fill="#0F172A"/>
+    </g>
+    
+    <!-- Heavy Galvanized Iron Pipe 2 (Bottom) -->
+    <g transform="translate(60, 310)">
+      <rect x="0" y="0" width="460" height="74" rx="4" fill="url(#gi_zinc)" stroke="#475569" stroke-width="2"/>
+      <rect x="340" y="0" width="24" height="74" fill="#2563EB"/>
+      <g stroke="#334155" stroke-width="3">
+        <line x1="10" y1="0" x2="10" y2="74"/>
+        <line x1="20" y1="0" x2="20" y2="74"/>
+        <line x1="30" y1="0" x2="30" y2="74"/>
+        <line x1="40" y1="0" x2="40" y2="74"/>
+      </g>
+      <text x="80" y="44" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" letter-spacing="1.5">HOT DIP GALVANIZED TATA STEEL PRESSURE PIPE</text>
+      <ellipse cx="460" cy="37" rx="16" ry="37" fill="#475569"/>
+      <ellipse cx="460" cy="37" rx="11" ry="28" fill="#0F172A"/>
+    </g>
+  </g>
+</svg>

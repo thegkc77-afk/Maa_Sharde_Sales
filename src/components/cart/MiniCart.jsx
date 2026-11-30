@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCartStore } from '../../store/useCartStore'
 import { Button } from '../common/Button'
+import { getProductImage, DEFAULT_PRODUCT_PLACEHOLDER } from '../../data/productImageMap'
 
 export const MiniCart = () => {
   const navigate = useNavigate()
@@ -95,9 +96,13 @@ export const MiniCart = () => {
                 className="flex items-start gap-3 pb-4 border-b border-outline-variant last:border-b-0 last:pb-0"
               >
                 <img
-                  src={item.imageSrc}
-                  alt=""
+                  src={getProductImage(item.id, item.imageSrc)}
+                  alt={item.title || ''}
                   className="w-16 h-16 object-cover rounded bg-gray-100 border border-outline-variant flex-shrink-0"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null
+                    e.currentTarget.src = DEFAULT_PRODUCT_PLACEHOLDER
+                  }}
                 />
                 <div className="flex-grow min-w-0">
                   <h4 className="text-xs font-bold text-text-dark truncate">
@@ -141,11 +146,11 @@ export const MiniCart = () => {
                 </div>
                 <div className="text-right flex-shrink-0">
                   <p className="text-xs font-bold text-primary">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    ₹{(item.price * item.quantity).toFixed(2)}
                   </p>
                   {item.quantity > 1 && (
                     <p className="text-[10px] text-text-muted mt-0.5">
-                      (${item.price.toFixed(2)} each)
+                      (₹{item.price.toFixed(2)} each)
                     </p>
                   )}
                 </div>
@@ -159,7 +164,7 @@ export const MiniCart = () => {
           <div className="p-5 bg-gray-50 border-t border-outline-variant flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <span className="text-xs text-text-muted">Estimated Subtotal:</span>
-              <span className="text-base font-bold text-primary">${cartSubtotal.toFixed(2)}</span>
+              <span className="text-base font-bold text-primary">₹{cartSubtotal.toFixed(2)}</span>
             </div>
             
             <div className="grid grid-cols-2 gap-3 mt-1">

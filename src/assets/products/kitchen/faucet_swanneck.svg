@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="chrome_base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="silicone_matte" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="sw_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#sw_shadow)">
+    <!-- Chrome Deck Flange -->
+    <ellipse cx="230" cy="460" rx="38" ry="12" fill="url(#chrome_base)" stroke="#94A3B8"/>
+    
+    <!-- Chrome Brass Lower Body -->
+    <rect x="212" y="340" width="36" height="120" rx="4" fill="url(#chrome_base)" stroke="#94A3B8"/>
+    
+    <!-- Forward Quarter-Turn Handle -->
+    <rect x="180" y="380" width="32" height="14" rx="3" fill="url(#chrome_base)" stroke="#94A3B8"/>
+    <circle cx="178" cy="387" r="7" fill="url(#chrome_base)"/>
+    
+    <!-- Flexible Matte Black Silicone Gooseneck Spout -->
+    <path d="M212 340 C212 140, 390 140, 390 280 L390 340 L358 340 L358 280 C358 175, 248 175, 248 340 Z" fill="url(#silicone_matte)"/>
+    
+    <!-- Chrome 2-Function Aerator Spray Head -->
+    <rect x="350" y="340" width="48" height="50" rx="6" fill="url(#chrome_base)" stroke="#94A3B8"/>
+    <!-- Textured Grip Rings -->
+    <line x1="350" y1="355" x2="398" y2="355" stroke="#64748B" stroke-width="2"/>
+    <line x1="350" y1="365" x2="398" y2="365" stroke="#64748B" stroke-width="2"/>
+    <ellipse cx="374" cy="390" rx="20" ry="6" fill="#0F172A" stroke="#94A3B8"/>
+  </g>
+</svg>

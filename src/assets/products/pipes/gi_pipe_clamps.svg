@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cl_gi" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <filter id="cl_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#cl_shadow)">
+    <!-- Top Welded M8/M10 Threaded Boss Nut for Hanging Rod -->
+    <rect x="270" y="80" width="60" height="40" rx="4" fill="url(#cl_gi)" stroke="#475569" stroke-width="2"/>
+    <ellipse cx="300" cy="80" rx="16" ry="6" fill="#1E293B"/>
+    
+    <!-- Heavy Galvanized Steel Circular Bracket Band -->
+    <circle cx="300" cy="300" r="160" fill="none" stroke="url(#cl_gi)" stroke-width="32"/>
+    
+    <!-- Vibration Damping Black EPDM Rubber Inner Lining -->
+    <circle cx="300" cy="300" r="140" fill="none" stroke="#0F172A" stroke-width="16"/>
+    <!-- Rubber Cushion Ridges -->
+    <circle cx="300" cy="300" r="132" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 6"/>
+    
+    <!-- Left Side Tightening Ear Flange with Bolt & Nut -->
+    <rect x="100" y="275" width="50" height="50" rx="6" fill="url(#cl_gi)" stroke="#475569" stroke-width="2"/>
+    <circle cx="125" cy="300" r="12" fill="#0F172A"/>
+    <polygon points="125,290 134,295 134,305 125,310 116,305 116,295" fill="url(#cl_gi)" stroke="#334155"/>
+    
+    <!-- Right Side Tightening Ear Flange with Bolt & Nut -->
+    <rect x="450" y="275" width="50" height="50" rx="6" fill="url(#cl_gi)" stroke="#475569" stroke-width="2"/>
+    <circle cx="475" cy="300" r="12" fill="#0F172A"/>
+    <polygon points="475,290 484,295 484,305 475,310 466,305 466,295" fill="url(#cl_gi)" stroke="#334155"/>
+  </g>
+</svg>

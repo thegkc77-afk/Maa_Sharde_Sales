@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="fl_brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="35%" stop-color="#FDE68A"/>
+      <stop offset="70%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <radialGradient id="fl_ball" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#E2E8F0"/>
+      <stop offset="70%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </radialGradient>
+    <filter id="fl_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#fl_shadow)">
+    <!-- Tank Wall Inlet Male Threaded Shank (Left) -->
+    <rect x="50" y="270" width="80" height="60" fill="url(#fl_brass)" stroke="#78350F" stroke-width="1.5"/>
+    <g stroke="#78350F" stroke-width="2">
+      <line x1="60" y1="270" x2="60" y2="330"/>
+      <line x1="75" y1="270" x2="75" y2="330"/>
+      <line x1="90" y1="270" x2="90" y2="330"/>
+      <line x1="105" y1="270" x2="105" y2="330"/>
+    </g>
+    <!-- Brass Locknut & Flange -->
+    <rect x="120" y="250" width="30" height="100" rx="4" fill="url(#fl_brass)" stroke="#78350F"/>
+    
+    <!-- Valve Body & Piston Assembly -->
+    <rect x="150" y="260" width="90" height="80" rx="8" fill="url(#fl_brass)" stroke="#78350F" stroke-width="2"/>
+    <!-- Downward Discharge Nozzle -->
+    <rect x="180" y="340" width="30" height="30" fill="url(#fl_brass)" stroke="#78350F"/>
+    <ellipse cx="195" cy="370" rx="15" ry="5" fill="#1E293B"/>
+    
+    <!-- Pivot Hinge Pin -->
+    <circle cx="230" cy="275" r="10" fill="#475569"/>
+    <circle cx="230" cy="275" r="5" fill="#CBD5E1"/>
+    
+    <!-- Solid Brass Lever Arm Rod -->
+    <path d="M230 275 L430 350 L425 362 L225 287 Z" fill="url(#fl_brass)" stroke="#78350F"/>
+    
+    <!-- Stainless Steel Spherical Float Ball -->
+    <circle cx="450" cy="370" r="85" fill="url(#fl_ball)" stroke="#64748B" stroke-width="2"/>
+    <!-- Float Ball Seam Rim -->
+    <ellipse cx="450" cy="370" rx="85" ry="25" stroke="#CBD5E1" stroke-width="1.5" fill="none" opacity="0.6"/>
+  </g>
+</svg>

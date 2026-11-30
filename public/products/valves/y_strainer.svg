@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ys_iron" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="70%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="ys_brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="40%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <filter id="ys_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#ys_shadow)">
+    <!-- Horizontal Flow Barrel Body -->
+    <rect x="100" y="200" width="400" height="110" rx="10" fill="url(#ys_iron)" stroke="#0F172A" stroke-width="2"/>
+    
+    <!-- Left Threaded Port -->
+    <ellipse cx="100" cy="255" rx="14" ry="55" fill="#475569"/>
+    <ellipse cx="100" cy="255" rx="9" ry="42" fill="#0F172A"/>
+    
+    <!-- Right Threaded Port -->
+    <ellipse cx="500" cy="255" rx="14" ry="55" fill="#475569"/>
+    <ellipse cx="500" cy="255" rx="9" ry="42" fill="#0F172A"/>
+    
+    <!-- 45-Degree Angled Y-Leg Filter Chamber (Downward Right) -->
+    <path d="M260 280 L420 440 L350 490 L210 310 Z" fill="url(#ys_iron)" stroke="#0F172A" stroke-width="2"/>
+    
+    <!-- Hexagonal Brass Cleanout Blow-Off Cap at the bottom of Y-leg -->
+    <polygon points="370,450 440,430 460,450 440,480 370,500 350,480" fill="url(#ys_brass)" stroke="#78350F" stroke-width="2"/>
+    <circle cx="410" cy="465" r="14" fill="url(#ys_brass)" stroke="#78350F"/>
+    
+    <!-- Body Flow Indicator Arrow -->
+    <path d="M220 255 L340 255 L320 240 M340 255 L320 270" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+    <text x="300" y="235" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#F8FAFC">Y-STRAINER 1"</text>
+  </g>
+</svg>

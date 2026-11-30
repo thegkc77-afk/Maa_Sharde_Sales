@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bt_chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="35%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <filter id="bt_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#bt_shadow)">
+    <!-- Top Basin Waste Inlet Pipe -->
+    <rect x="230" y="100" width="40" height="150" fill="url(#bt_chrome)" stroke="#94A3B8"/>
+    <ellipse cx="250" cy="100" rx="26" ry="8" fill="url(#bt_chrome)" stroke="#94A3B8"/>
+    <!-- Top Slip Nut -->
+    <rect x="220" y="150" width="60" height="24" rx="4" fill="url(#bt_chrome)" stroke="#64748B"/>
+    
+    <!-- Main Cylindrical Trap Bottle -->
+    <rect x="200" y="240" width="100" height="180" rx="12" fill="url(#bt_chrome)" stroke="#94A3B8"/>
+    <!-- Bottom Removable Cleanout Cap -->
+    <ellipse cx="250" cy="420" rx="50" ry="14" fill="url(#bt_chrome)" stroke="#64748B"/>
+    <rect x="240" y="426" width="20" height="12" rx="2" fill="url(#bt_chrome)"/>
+    
+    <!-- Horizontal Wall Waste Outlet Pipe -->
+    <rect x="280" y="270" width="220" height="36" fill="url(#bt_chrome)" stroke="#94A3B8"/>
+    <!-- Wall Escutcheon Flange -->
+    <ellipse cx="500" cy="288" rx="14" ry="40" fill="url(#bt_chrome)" stroke="#94A3B8"/>
+  </g>
+</svg>

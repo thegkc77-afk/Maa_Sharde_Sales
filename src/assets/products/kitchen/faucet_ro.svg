@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ro_chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="35%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <filter id="ro_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#ro_shadow)">
+    <!-- Small Deck Base Flange -->
+    <ellipse cx="240" cy="460" rx="30" ry="10" fill="url(#ro_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Base Cylindrical Body -->
+    <rect x="226" y="380" width="28" height="80" rx="4" fill="url(#ro_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Push/Quarter-Turn Slim Lever -->
+    <path d="M254 405 L310 395 L312 405 L254 415 Z" fill="url(#ro_chrome)" stroke="#94A3B8"/>
+    <circle cx="310" cy="400" r="5" fill="#38BDF8"/>
+    
+    <!-- Slender 360-degree Gooseneck Pipe -->
+    <path d="M233 380 C233 160, 360 160, 360 280 L346 280 C346 178, 247 178, 247 380 Z" fill="url(#ro_chrome)" stroke="#94A3B8"/>
+    
+    <!-- Fine Flow Tip -->
+    <ellipse cx="353" cy="280" rx="7" ry="3" fill="#0284C7"/>
+    <circle cx="353" cy="295" r="3" fill="#38BDF8" opacity="0.7"/>
+  </g>
+</svg>

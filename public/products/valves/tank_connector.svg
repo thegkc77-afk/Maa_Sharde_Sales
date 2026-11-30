@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tc_brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="35%" stop-color="#FDE68A"/>
+      <stop offset="70%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <filter id="tc_shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  
+  <g filter="url(#tc_shadow)">
+    <!-- Main Threaded Brass Nipple Barrel -->
+    <rect x="120" y="240" width="360" height="120" fill="url(#tc_brass)" stroke="#78350F" stroke-width="2"/>
+    
+    <!-- Outer Male Threads -->
+    <g stroke="#78350F" stroke-width="3">
+      <line x1="140" y1="240" x2="140" y2="360"/>
+      <line x1="160" y1="240" x2="160" y2="360"/>
+      <line x1="180" y1="240" x2="180" y2="360"/>
+      <line x1="200" y1="240" x2="200" y2="360"/>
+      <line x1="380" y1="240" x2="380" y2="360"/>
+      <line x1="400" y1="240" x2="400" y2="360"/>
+      <line x1="420" y1="240" x2="420" y2="360"/>
+      <line x1="440" y1="240" x2="440" y2="360"/>
+      <line x1="460" y1="240" x2="460" y2="360"/>
+    </g>
+    
+    <!-- Fixed Internal Flange Collar (Left) -->
+    <rect x="100" y="190" width="35" height="220" rx="6" fill="url(#tc_brass)" stroke="#78350F" stroke-width="2"/>
+    
+    <!-- Heavy Black Rubber Sealing Gasket Washer -->
+    <rect x="220" y="200" width="25" height="200" rx="4" fill="#0F172A"/>
+    
+    <!-- Heavy Octagonal Brass Locknut (Center Right) -->
+    <polygon points="250,180 340,180 370,220 370,380 340,420 250,420 220,380 220,220" fill="url(#tc_brass)" stroke="#78350F" stroke-width="2.5"/>
+    
+    <!-- Hex Nut Grip Flutes -->
+    <line x1="270" y1="180" x2="270" y2="420" stroke="#B45309" stroke-width="3"/>
+    <line x1="320" y1="180" x2="320" y2="420" stroke="#B45309" stroke-width="3"/>
+    
+    <!-- Left Flange Bore -->
+    <ellipse cx="100" cy="300" rx="16" ry="60" fill="#78350F"/>
+    <ellipse cx="100" cy="300" rx="10" ry="46" fill="#1E293B"/>
+    
+    <!-- Right Spigot Bore -->
+    <ellipse cx="480" cy="300" rx="16" ry="60" fill="#78350F"/>
+    <ellipse cx="480" cy="300" rx="10" ry="46" fill="#1E293B"/>
+  </g>
+</svg>

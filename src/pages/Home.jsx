@@ -1,13 +1,13 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { products, categories, brands } from '../data/mockData'
 import { useCartStore } from '../store/useCartStore'
 import { useUserStore } from '../store/useUserStore'
-import { FeatureCard } from '../components/product/FeatureCard'
 import { CategoryCard } from '../components/product/CategoryCard'
 import { BrandCard } from '../components/product/BrandCard'
 import { ProductCard } from '../components/product/ProductCard'
 import { Banner } from '../components/product/Banner'
+import { ComingSoonModal } from '../components/common/ComingSoonModal'
 import LeftHeroSection from '../assets/LeftHeroSection.png'
 import saleBannerBg from '../assets/sale_banner_photo_bg.png'
 import diyBannerAsset from '../assets/diy_banner_asset.png'
@@ -18,9 +18,10 @@ export const Home = () => {
   const navigate = useNavigate()
   const { addToCart } = useCartStore()
   const { wishlistItems, toggleWishlistItem } = useUserStore()
+  const [isComingSoonOpen, setIsComingSoonOpen] = useState(false)
 
-  // Get top 4 featured products
-  const featuredProducts = products.filter(p => p.isProGrade || p.isSale).slice(0, 4)
+  // Get top 5 featured products
+  const featuredProducts = products.filter(p => p.isProGrade || p.isSale).slice(0, 5)
 
   const handleAddToCart = (id) => {
     const product = products.find(p => p.id === id)
@@ -53,14 +54,21 @@ export const Home = () => {
               </p>
               <div className="flex flex-wrap items-center gap-6 mt-8">
                 <button
-                  onClick={() => navigate('/categories/all')}
-                  className="bg-[#0F2C59] text-white hover:bg-[#F97316] font-bold text-xs sm:text-sm px-8 py-3.5 rounded-[8px] shadow-md transition-all duration-300"
+                  onClick={() => navigate('/contact')}
+                  className="bg-[#0F2C59] text-white hover:bg-[#F97316] font-bold text-xs sm:text-sm px-8 py-3.5 rounded-[8px] shadow-md transition-all duration-300 cursor-pointer"
                 >
                   SHOP NOW
                 </button>
                 <button
-                  onClick={() => navigate('/categories/all')}
-                  className="flex items-center gap-3 text-[#0F2C59] hover:text-[#F97316] font-bold text-xs sm:text-sm transition-colors group"
+                  onClick={() => {
+                    const el = document.getElementById('shop-by-department')
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    } else {
+                      navigate('/categories/all')
+                    }
+                  }}
+                  className="flex items-center gap-3 text-[#0F2C59] hover:text-[#F97316] font-bold text-xs sm:text-sm transition-colors group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-full bg-white shadow-md border border-gray-100 flex items-center justify-center text-[#F97316] group-hover:scale-105 transition-transform flex-shrink-0">
                     <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
@@ -107,8 +115,8 @@ export const Home = () => {
                 <span className="text-5xl font-black text-white leading-none">50% <span className="text-2xl font-bold uppercase">OFF</span></span>
               </div>
               <button
-                onClick={() => navigate('/deals')}
-                className="w-full bg-white text-[#F97316] hover:bg-[#0F2C59] hover:text-white font-bold text-sm py-3.5 rounded-[8px] transition-colors shadow-md"
+                onClick={() => navigate('/contact')}
+                className="w-full bg-white text-[#F97316] hover:bg-[#0F2C59] hover:text-white font-bold text-sm py-3.5 rounded-[8px] transition-colors shadow-md cursor-pointer"
               >
                 SHOP NOW
               </button>
@@ -127,7 +135,7 @@ export const Home = () => {
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-bold text-[#0F2C59] leading-tight">Free Shipping</span>
-              <span className="text-xs text-gray-400 mt-1">On orders over $150</span>
+              <span className="text-xs text-gray-400 mt-1">On orders over ₹1,999</span>
             </div>
           </div>
 
@@ -167,7 +175,7 @@ export const Home = () => {
       </div>
 
       {/* 3. Browse by Department Category Grid */}
-      <div className="w-full max-w-[1320px] mx-auto px-10 pt-16">
+      <div id="shop-by-department" className="w-full max-w-[1320px] mx-auto px-10 pt-16 scroll-mt-24">
         <div className="flex items-end justify-between mb-8">
           <div>
             <span className="text-xs font-extrabold text-secondary uppercase tracking-widest leading-none">
@@ -179,9 +187,10 @@ export const Home = () => {
           </div>
           <button
             onClick={() => navigate('/categories/all')}
-            className="text-xs font-bold text-primary hover:text-secondary hover:underline transition-colors uppercase tracking-wider"
+            className="text-xs font-bold text-primary hover:text-secondary hover:underline transition-colors uppercase tracking-wider flex items-center gap-1 cursor-pointer"
           >
-            See All Categories
+            <span>See All Categories</span>
+            <span className="material-symbols-outlined text-sm">arrow_forward</span>
           </button>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
@@ -190,7 +199,6 @@ export const Home = () => {
               key={cat.id}
               title={cat.name}
               imageSrc={cat.image}
-              itemCount={cat.count}
               variant="square"
               onClick={() => navigate(`/categories/${cat.id}`)}
             />
@@ -211,19 +219,18 @@ export const Home = () => {
           </div>
           <button
             onClick={() => navigate('/categories/all')}
-            className="text-xs font-bold text-primary hover:text-secondary hover:underline transition-colors uppercase tracking-wider"
+            className="text-xs font-bold text-primary hover:text-secondary hover:underline transition-colors uppercase tracking-wider flex items-center gap-1 cursor-pointer"
           >
-            View Full Inventory
+            <span>View Full Inventory</span>
+            <span className="material-symbols-outlined text-sm">arrow_forward</span>
           </button>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
           {featuredProducts.map((product) => (
             <ProductCard
               key={product.id}
               id={product.id}
               title={product.title}
-              price={product.price}
-              originalPrice={product.originalPrice}
               imageSrc={product.imageSrc}
               rating={product.rating}
               reviewCount={product.reviewCount}
@@ -234,6 +241,7 @@ export const Home = () => {
               isWishlisted={wishlistItems.includes(product.id)}
               onAddToCart={handleAddToCart}
               onToggleWishlist={handleToggleWishlist}
+              variant="editorial"
             />
           ))}
         </div>
@@ -253,37 +261,55 @@ export const Home = () => {
           />
           <Banner
             title="Are You An Independent Contractor?"
-            subtitle="Apply for tax-exempt invoicing, commercial volume price tiers, custom quote creations, and early morning jobsite courier dispatching."
-            buttonText="Create Contractor Account"
-            badgeText="PRO PORTAL BENEFITS"
+            subtitle="Get wholesale volume pricing, bulk project supply, direct manufacturer quotes, and priority dispatching for your projects."
+            buttonText="Connect Us"
+            badgeText="PRO CONTRACTOR & WHOLESALE"
             variant="secondary"
             imageSrc={contractorBannerAsset}
-            onButtonClick={() => navigate('/account')}
+            onButtonClick={() => navigate('/contact')}
           />
         </div>
       </div>
 
-      {/* 6. Partner Brands Showcase */}
-      <div className="w-full max-w-[1320px] mx-auto px-10 pt-16">
+      {/* 6. Partner Brands Showcase - Horizontal Carousel */}
+      <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 pt-16 pb-6">
         <div className="text-center mb-8">
           <span className="text-xs font-extrabold text-secondary uppercase tracking-widest leading-none">
-            Authorized Distributor
+            Authorized Genuine Supply
           </span>
           <h2 className="text-xl sm:text-2xl font-bold text-text-dark tracking-tight mt-1">
             Trusted Manufacturer Brands
           </h2>
+          <p className="text-xs text-text-muted mt-1.5 max-w-[600px] mx-auto">
+            Direct authorized procurement from India's most trusted piping, sanitaryware, pump, and water storage manufacturers.
+          </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-          {brands.map((brand) => (
-            <BrandCard
-              key={brand.id}
-              brandName={brand.name}
-              logoUrl={brand.logo}
-              onClick={() => navigate(`/categories/all?brand=${brand.id}`)}
-            />
-          ))}
+
+        {/* Carousel Track with Edge Fades */}
+        <div className="relative w-full overflow-hidden py-2">
+          {/* Left Fade */}
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          {/* Right Fade */}
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+
+          {/* Infinite Moving Track */}
+          <div className="animate-marquee flex gap-4 sm:gap-6 items-center">
+            {[...brands, ...brands].map((brand, index) => (
+              <BrandCard
+                key={`${brand.id}-${index}`}
+                brandId={brand.id}
+                brandName={brand.name}
+              />
+            ))}
+          </div>
         </div>
       </div>
+
+      {/* Coming Soon Modal for Category Expansion */}
+      <ComingSoonModal
+        isOpen={isComingSoonOpen}
+        onClose={() => setIsComingSoonOpen(false)}
+      />
     </div>
   )
 }
