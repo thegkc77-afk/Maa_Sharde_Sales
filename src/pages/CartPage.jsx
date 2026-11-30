@@ -17,7 +17,7 @@ export const CartPage = () => {
 
   return (
     <div className="w-full bg-background py-12">
-      <div className="w-full max-w-[1320px] mx-auto px-10">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         
         {/* Title */}
         <h1 className="text-2xl sm:text-3xl font-extrabold text-text-dark tracking-tight mb-8">

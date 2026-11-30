@@ -14,17 +14,17 @@ export const GlobalHeader = () => {
 
   return (
     <header className="w-full bg-surface-lowest border-b border-outline-variant sticky top-0 z-30 shadow-sm">
-      <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 h-[86px] flex items-center justify-between gap-6">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-[70px] sm:h-[86px] flex items-center justify-between gap-4 sm:gap-6">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2 group flex-shrink-0">
-          <span className="material-symbols-outlined text-3xl text-secondary select-none">
+          <span className="material-symbols-outlined text-2xl sm:text-3xl text-secondary select-none">
             plumbing
           </span>
           <div className="flex flex-col">
-            <span className="text-xl font-bold tracking-tight text-primary leading-none">
+            <span className="text-lg sm:text-xl font-bold tracking-tight text-primary leading-none">
               MAA SHARDE
             </span>
-            <span className="text-[10px] font-bold tracking-widest text-secondary uppercase leading-none mt-1">
+            <span className="text-[9px] sm:text-[10px] font-bold tracking-widest text-secondary uppercase leading-none mt-1">
               Sales & Plumbing Store
             </span>
           </div>
@@ -98,7 +98,7 @@ export const GlobalHeader = () => {
       </div>
       
       {/* Mobile Search Bar Wrapper */}
-      <div className="w-full px-6 pb-3 lg:hidden">
+      <div className="w-full px-4 sm:px-6 pb-3 lg:hidden">
         <SearchBar />
       </div>
     </header>

@@ -197,7 +197,7 @@ export const ProductListing = () => {
       <section className="bg-[#0F2C59] text-white py-10 relative overflow-hidden border-b border-outline-variant">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
         
-        <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 relative z-10">
+        <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           {/* Breadcrumbs */}
           <nav className="flex items-center gap-2 text-xs text-gray-300 mb-3" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-secondary transition-colors">Home</Link>
@@ -244,8 +244,8 @@ export const ProductListing = () => {
 
       {/* Subcategory Pills Carousel Bar */}
       {subCategoryChips.length > 0 && (
-        <section className="bg-white border-b border-outline-variant shadow-xs sticky top-[146px] z-10">
-          <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 py-3 flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <section className="bg-white border-b border-outline-variant shadow-xs lg:sticky lg:top-[142px] z-10">
+          <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-3 flex items-center gap-2 overflow-x-auto scrollbar-none">
             <span className="text-xs font-bold text-text-muted uppercase tracking-wider flex-shrink-0 mr-1 flex items-center gap-1">
               <span className="material-symbols-outlined text-sm">filter_list</span>
               Filter:
@@ -288,7 +288,7 @@ export const ProductListing = () => {
       )}
 
       {/* Main Content Area: Sidebar Filters + Products Grid */}
-      <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 pt-8">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Left Filter Sidebar (Desktop) */}
@@ -587,7 +587,7 @@ export const ProductListing = () => {
       {/* Mobile Filter Modal Drawer */}
       {showMobileFilters && (
         <div className="fixed inset-0 z-50 bg-black/50 flex justify-end lg:hidden">
-          <div className="w-[300px] bg-white h-full p-6 flex flex-col justify-between overflow-y-auto animate-fadeIn">
+          <div className="w-full max-w-[300px] bg-white h-full p-6 flex flex-col justify-between overflow-y-auto animate-fadeIn">
             <div className="space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
                 <span className="font-bold text-sm text-text-dark uppercase">Filter Products</span>

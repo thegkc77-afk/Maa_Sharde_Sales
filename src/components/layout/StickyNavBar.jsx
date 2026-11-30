@@ -73,11 +73,11 @@ export const StickyNavBar = () => {
   }
 
   return (
-    <nav ref={navRef} className="w-full bg-primary text-white sticky top-[90px] lg:top-[90px] z-20 shadow-md">
-      <div className="w-full max-w-[1320px] mx-auto px-10 h-14 flex items-center justify-between relative">
+    <nav ref={navRef} className="w-full bg-primary text-white lg:sticky lg:top-[86px] z-20 shadow-md">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-12 sm:h-14 flex items-center justify-between gap-2 relative">
         {/* Left: Mega Menu Trigger */}
         <div
-          className="h-full flex items-center"
+          className="h-full flex items-center flex-shrink-0"
           onMouseEnter={() => {
             if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
             if (!isPinned) {
@@ -99,12 +99,13 @@ export const StickyNavBar = () => {
               setIsPinned(false)
               setIsMegaMenuOpen(prev => !prev)
             }}
-            className="flex items-center gap-2 h-full px-5 bg-secondary text-text-dark font-bold text-sm hover:bg-orange-500 transition-colors duration-200 focus:outline-none select-none cursor-pointer"
+            className="flex items-center gap-1.5 sm:gap-2 h-full px-3 sm:px-5 bg-secondary text-text-dark font-bold text-xs sm:text-sm hover:bg-orange-500 transition-colors duration-200 focus:outline-none select-none cursor-pointer whitespace-nowrap"
             aria-expanded={isMegaMenuOpen}
             aria-haspopup="true"
           >
-            <span className="material-symbols-outlined select-none text-xl">menu</span>
-            <span>SHOP BY CATEGORY</span>
+            <span className="material-symbols-outlined select-none text-lg sm:text-xl">menu</span>
+            <span className="hidden xs:inline sm:inline">SHOP BY CATEGORY</span>
+            <span className="xs:hidden sm:hidden">CATEGORIES</span>
             <span className={`material-symbols-outlined select-none text-sm transition-transform duration-200 ${isMegaMenuOpen ? 'rotate-180' : ''}`}>
               keyboard_arrow_down
             </span>
@@ -130,7 +131,7 @@ export const StickyNavBar = () => {
                 <button
                   type="button"
                   onClick={() => handleCategoryClick(cat.id)}
-                  className={`text-xs font-bold uppercase tracking-wider h-full flex items-center gap-1 px-2 border-b-2 transition-all focus:outline-none select-none cursor-pointer ${
+                  className={`text-xs font-bold uppercase tracking-wider h-full flex items-center gap-1 px-2 border-b-2 transition-all focus:outline-none select-none cursor-pointer whitespace-nowrap ${
                     isOpen
                       ? 'text-secondary border-secondary bg-white/5'
                       : 'text-gray-200 hover:text-secondary border-transparent hover:border-secondary'

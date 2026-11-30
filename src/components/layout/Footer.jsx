@@ -57,7 +57,7 @@ export const Footer = () => {
 
   return (
     <footer className="w-full bg-[#0d2b45] text-white pt-14 pb-8 border-t border-gray-800">
-      <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Main 2-Column Info & Contact Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 pb-10 border-b border-gray-800">
           

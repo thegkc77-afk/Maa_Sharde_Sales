@@ -6,7 +6,7 @@ export const ComingSoon = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="w-full bg-background py-12 px-6 sm:px-10">
+    <div className="w-full bg-background py-8 sm:py-12 px-4 sm:px-6 lg:px-10">
       <div className="max-w-[880px] mx-auto">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs text-text-muted mb-8 uppercase tracking-wider font-semibold">

@@ -60,7 +60,7 @@ export const Support = () => {
 
   return (
     <div className="w-full bg-background py-12">
-      <div className="w-full max-w-[1000px] mx-auto px-10">
+      <div className="w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-10">
         
         {/* Title */}
         <div className="mb-10 text-center">

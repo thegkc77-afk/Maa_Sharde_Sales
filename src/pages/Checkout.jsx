@@ -46,7 +46,7 @@ export const Checkout = () => {
   if (isSuccess) {
     return (
       <div className="w-full bg-background py-16">
-        <div className="w-full max-w-[600px] mx-auto px-10">
+        <div className="w-full max-w-[600px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="bg-white border border-outline-variant rounded-[16px] p-8 text-center shadow-sm flex flex-col items-center gap-4">
             <div className="w-16 h-16 rounded-full bg-green-50 text-green-500 flex items-center justify-center mb-2">
               <span className="material-symbols-outlined text-4xl">check_circle</span>
@@ -93,7 +93,7 @@ export const Checkout = () => {
 
   return (
     <div className="w-full bg-background py-12">
-      <div className="w-full max-w-[1320px] mx-auto px-10">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-text-dark tracking-tight mb-8">Secure Checkout</h1>
 
         {cartItems.length === 0 ? (
@@ -113,7 +113,7 @@ export const Checkout = () => {
                 <h3 className="text-sm font-bold text-text-dark uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">
                   1. Choose Fulfillment
                 </h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <label
                     className={`flex items-center gap-3 p-4 border rounded-[10px] cursor-pointer transition-all ${
                       fulfillmentType === 'ship' ? 'border-primary bg-surface-high/20' : 'border-outline-variant bg-white'
@@ -209,7 +209,7 @@ export const Checkout = () => {
                   onChange={setCardNum}
                   required
                 />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input label="Expiration (MM/YY)" id="exp" placeholder="12/28" value={cardExpiry} onChange={setCardExpiry} required />
                   <Input label="Security Code (CVV)" id="cvv" placeholder="123" value={cardCvv} onChange={setCardCvv} required />
                 </div>

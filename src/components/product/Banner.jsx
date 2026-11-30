@@ -21,7 +21,7 @@ export const Banner = ({
   return (
     <div
       className={`
-        relative w-full rounded-[16px] overflow-hidden p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6
+        relative w-full rounded-[16px] overflow-hidden p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-6
         ${variantStyles[variant] || variantStyles.primary}
       `.trim()}
     >
@@ -31,7 +31,7 @@ export const Banner = ({
       )}
 
       {/* Left: Text Contents */}
-      <div className="flex flex-col items-start gap-3 max-w-[550px] z-10 text-center md:text-left">
+      <div className="flex flex-col items-center md:items-start gap-3 max-w-[550px] z-10 text-center md:text-left">
         {badgeText && (
           <span className={`text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-[4px] ${
             variant === 'secondary' ? 'bg-primary text-white' : 'bg-secondary text-text-dark'

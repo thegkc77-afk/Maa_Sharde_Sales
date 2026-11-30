@@ -48,7 +48,7 @@ export const TrackOrder = () => {
 
   return (
     <div className="w-full bg-background py-12">
-      <div className="w-full max-w-[800px] mx-auto px-10">
+      <div className="w-full max-w-[800px] mx-auto px-4 sm:px-6 lg:px-10">
         
         {/* Title */}
         <div className="text-center mb-8">

@@ -327,7 +327,7 @@ export const StickyNavBarCard = ({ onClose, categoryId }) => {
 
   return (
     <div 
-      className="absolute left-4 right-4 lg:left-10 lg:right-10 top-14 bg-surface-lowest border border-outline-variant rounded-b-[16px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] z-50 overflow-hidden text-text-dark animate-fadeIn"
+      className="absolute left-2 right-2 sm:left-4 sm:right-4 lg:left-10 lg:right-10 top-12 sm:top-14 bg-surface-lowest border border-outline-variant rounded-b-[16px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] z-50 overflow-hidden text-text-dark animate-fadeIn max-h-[75vh] overflow-y-auto"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Decorative premium top gradient bar */}
@@ -386,7 +386,7 @@ export const StickyNavBarCard = ({ onClose, categoryId }) => {
       </div>
 
       {/* Premium Footer section inside the mega menu card */}
-      <div className="bg-surface-high/30 px-8 py-3 border-t border-outline-variant/60 flex items-center justify-between">
+      <div className="bg-surface-high/30 px-4 sm:px-8 py-3 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2">
         <span className="text-[11px] font-bold text-text-muted tracking-wider uppercase">
           🔧 Residential Plumbing Fixtures & Professional Contractor Procurement
         </span>

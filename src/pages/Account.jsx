@@ -71,7 +71,7 @@ export const Account = () => {
 
   return (
     <div className="w-full bg-background py-12">
-      <div className="w-full max-w-[1320px] mx-auto px-10">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         
         <h1 className="text-2xl sm:text-3xl font-extrabold text-text-dark tracking-tight mb-8">
           {userSession.isLoggedIn ? `${userSession.name} Dashboard` : 'Account Access'}
@@ -281,7 +281,7 @@ export const Account = () => {
                   <h3 className="text-sm font-bold text-text-dark uppercase tracking-wider border-b border-outline-variant pb-2 mb-4">
                     Create New Project Board
                   </h3>
-                  <form onSubmit={handleCreateBoard} className="flex gap-4 max-w-[500px]">
+                  <form onSubmit={handleCreateBoard} className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-[500px]">
                     <Input
                       placeholder="e.g. Westside Kitchen Installation"
                       id="bName"

@@ -37,15 +37,15 @@ export const Home = () => {
   return (
     <div className="w-full bg-background pb-16">
       {/* 1. Hero Banner Grid Section (560px height constraints) */}
-      <div className="w-full max-w-[1320px] mx-auto px-10 pt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 sm:pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Main Promo Banner (Spans 8 columns on desktop) */}
-          <div className="lg:col-span-8 bg-white rounded-[20px] overflow-hidden p-8 sm:p-12 relative flex flex-col justify-center text-text-dark h-[360px] sm:h-[480px] shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-gray-100/60">
+          <div className="lg:col-span-8 bg-white rounded-[20px] overflow-hidden p-6 sm:p-10 lg:p-12 relative flex flex-col justify-center text-text-dark min-h-[340px] sm:h-[480px] shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-gray-100/60">
             <div className="max-w-[480px] relative z-10">
               <span className="text-[#0F2C59] text-xs font-extrabold uppercase tracking-widest leading-none">
                 Top Quality Products
               </span>
-              <h1 className="text-3xl sm:text-4.5xl lg:text-[52px] font-extrabold tracking-tight mt-4 text-[#0F2C59] leading-[1.05]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-extrabold tracking-tight mt-3 sm:mt-4 text-[#0F2C59] leading-[1.05]">
                 THE BEST <br />
                 <span className="text-[#F97316]">PLUMBING SUPPLY</span>
               </h1>
@@ -126,8 +126,8 @@ export const Home = () => {
       </div>
 
       {/* 2. Horizontal Trust Features Row */}
-      <div className="w-full max-w-[1320px] mx-auto px-10 pt-10">
-        <div className="bg-white rounded-[16px] border border-gray-100/80 shadow-[0_4px_20px_rgba(0,0,0,0.015)] p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-gray-100">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 sm:pt-10">
+        <div className="bg-white rounded-[16px] border border-gray-100/80 shadow-[0_4px_20px_rgba(0,0,0,0.015)] p-5 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-0 lg:divide-x divide-gray-100">
           {/* Feature 1 */}
           <div className="flex items-center gap-4 px-4">
             <div className="w-12 h-12 rounded-full bg-[#0F2C59]/5 text-[#0F2C59] flex items-center justify-center flex-shrink-0 select-none">
@@ -175,8 +175,8 @@ export const Home = () => {
       </div>
 
       {/* 3. Browse by Department Category Grid */}
-      <div id="shop-by-department" className="w-full max-w-[1320px] mx-auto px-10 pt-16 scroll-mt-24">
-        <div className="flex items-end justify-between mb-8">
+      <div id="shop-by-department" className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 sm:pt-16 scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6 sm:mb-8">
           <div>
             <span className="text-xs font-extrabold text-secondary uppercase tracking-widest leading-none">
               Visual Browse
@@ -193,7 +193,7 @@ export const Home = () => {
             <span className="material-symbols-outlined text-sm">arrow_forward</span>
           </button>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
           {categories.map((cat) => (
             <CategoryCard
               key={cat.id}
@@ -207,8 +207,8 @@ export const Home = () => {
       </div>
 
       {/* 4. Trending & Featured Products Carousel Grid */}
-      <div className="w-full max-w-[1320px] mx-auto px-10 pt-16">
-        <div className="flex items-end justify-between mb-8">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 sm:pt-16">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6 sm:mb-8">
           <div>
             <span className="text-xs font-extrabold text-secondary uppercase tracking-widest leading-none">
               High Converting Products
@@ -225,7 +225,7 @@ export const Home = () => {
             <span className="material-symbols-outlined text-sm">arrow_forward</span>
           </button>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
           {featuredProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -248,7 +248,7 @@ export const Home = () => {
       </div>
 
       {/* 5. Promotional Action Double Banners */}
-      <div className="w-full max-w-[1320px] mx-auto px-10 pt-16">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 sm:pt-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Banner
             title="Need Help Finding The Right Fit?"
@@ -272,7 +272,7 @@ export const Home = () => {
       </div>
 
       {/* 6. Partner Brands Showcase - Horizontal Carousel */}
-      <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 pt-16 pb-6">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 sm:pt-16 pb-6">
         <div className="text-center mb-8">
           <span className="text-xs font-extrabold text-secondary uppercase tracking-widest leading-none">
             Authorized Genuine Supply

@@ -69,23 +69,23 @@ export const ProductDetails = () => {
   const productReviews = reviews.filter((r) => r.productId === product.id)
 
   return (
-    <div className="w-full bg-background py-12">
-      <div className="w-full max-w-[1320px] mx-auto px-10">
+    <div className="w-full bg-background py-6 sm:py-10 lg:py-12">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
 
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-2 text-xs text-text-muted mb-8 uppercase tracking-wider font-semibold">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-text-muted mb-6 sm:mb-8 uppercase tracking-wider font-semibold">
           <button onClick={() => navigate('/')} className="hover:text-secondary">Home</button>
           <span className="material-symbols-outlined text-[10px]">chevron_right</span>
           <button onClick={() => navigate(`/categories/${product.category}`)} className="hover:text-secondary capitalize">{product.category}</button>
           <span className="material-symbols-outlined text-[10px]">chevron_right</span>
-          <span className="text-text-dark font-bold truncate max-w-[200px]">{product.title}</span>
+          <span className="text-text-dark font-bold truncate max-w-[180px] sm:max-w-[300px]">{product.title}</span>
         </div>
 
         {/* Main Details Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-10 sm:mb-12">
 
           {/* Left Column: Product Image Gallery */}
-          <div className="lg:col-span-6 bg-surface-lowest border border-outline-variant rounded-[16px] overflow-hidden p-6 sm:p-10 flex items-center justify-center h-[340px] sm:h-[480px] shadow-sm">
+          <div className="lg:col-span-6 bg-surface-lowest border border-outline-variant rounded-[16px] overflow-hidden p-5 sm:p-10 flex items-center justify-center h-[260px] sm:h-[380px] lg:h-[480px] shadow-sm">
             <img
               src={getProductImage(product.id, product.imageSrc)}
               alt={`High-resolution photo of ${product.title}`}
@@ -100,7 +100,7 @@ export const ProductDetails = () => {
           {/* Right Column: Buying info, titles */}
           <div className="lg:col-span-6 flex flex-col gap-5">
             {/* SKU and stock indicators */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
               <span className="text-xs text-text-muted font-semibold">SKU: <span className="font-bold text-text-dark">{product.sku}</span></span>
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-green-500" />
@@ -286,17 +286,17 @@ export const ProductDetails = () => {
         {/* 4. Tabbed details spec sheets and review sheets */}
         <div className="bg-surface-lowest border border-outline-variant rounded-[16px] overflow-hidden shadow-sm">
           {/* Tabs bar */}
-          <div className="flex border-b border-outline-variant bg-gray-50">
+          <div className="flex overflow-x-auto scrollbar-none border-b border-outline-variant bg-gray-50">
             <button
               onClick={() => setActiveTab('specs')}
-              className={`px-6 py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors border-r border-outline-variant ${activeTab === 'specs' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
+              className={`px-4 sm:px-6 py-3 sm:py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors border-r border-outline-variant whitespace-nowrap ${activeTab === 'specs' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
                 }`}
             >
               Technical Specifications
             </button>
             <button
               onClick={() => setActiveTab('reviews')}
-              className={`px-6 py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors ${activeTab === 'reviews' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
+              className={`px-4 sm:px-6 py-3 sm:py-4 text-xs font-bold uppercase tracking-wider focus:outline-none transition-colors whitespace-nowrap ${activeTab === 'reviews' ? 'bg-white text-primary border-t-2 border-t-primary' : 'text-text-muted hover:text-primary'
                 }`}
             >
               Customer Reviews ({productReviews.length})
@@ -314,7 +314,7 @@ export const ProductDetails = () => {
 
                 <div>
                   <h4 className="text-sm font-bold text-text-dark mb-3">Specifications Table</h4>
-                  <div className="border border-outline-variant rounded-[10px] overflow-hidden">
+                  <div className="border border-outline-variant rounded-[10px] overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs sm:text-sm">
                       <tbody>
                         {Object.entries(product.specifications).map(([key, val], idx) => (

@@ -47,7 +47,7 @@ export const Contact = () => {
 
   return (
     <div className="w-full bg-background py-12">
-      <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         
         {/* Title */}
         <div className="mb-8">
@@ -56,7 +56,7 @@ export const Contact = () => {
           <p className="text-xs text-gray-500 mt-1">All inquiries are processed immediately via our direct WhatsApp helpline.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Form submissions */}
           <div className="lg:col-span-7 bg-white border border-outline-variant rounded-[16px] p-6 sm:p-8 shadow-sm">
             <div className="flex items-center justify-between border-b border-outline-variant pb-3 mb-6">
