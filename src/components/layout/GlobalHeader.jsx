@@ -97,10 +97,6 @@ export const GlobalHeader = () => {
         </div>
       </div>
       
-      {/* Mobile Search Bar Wrapper */}
-      <div className="w-full px-4 sm:px-6 pb-3 lg:hidden">
-        <SearchBar />
-      </div>
     </header>
   )
 }

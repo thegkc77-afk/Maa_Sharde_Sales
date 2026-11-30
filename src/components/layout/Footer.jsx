@@ -45,7 +45,7 @@ export const Footer = () => {
     },
     {
       name: 'Google Maps Store Location',
-      url: 'https://maps.google.com/?q=Raja+Market+Near+Palika+Hotel+Patna+Station+Road+Patna+Bihar',
+      url: 'https://www.google.com/maps/search/?api=1&query=Maa+sharde+sales%2C+Raja+market%2C+New+Market+Station+Rd%2C+Fraser+Road+Area%2C+Patna%2C+Bihar+800001',
       color: 'hover:bg-[#4285F4] hover:text-white',
       icon: (
         <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
@@ -120,9 +120,14 @@ export const Footer = () => {
               </div>
               <div className="flex items-start gap-2.5">
                 <span className="material-symbols-outlined text-base text-secondary mt-0.5">store</span>
-                <p className="text-gray-300 leading-relaxed">
-                  Raja Market, Near Palika Hotel, Patna Station Road, Patna-800001, Bihar
-                </p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Maa+sharde+sales%2C+Raja+market%2C+New+Market+Station+Rd%2C+Fraser+Road+Area%2C+Patna%2C+Bihar+800001"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-secondary transition-colors leading-relaxed"
+                >
+                  Maa sharde sales, Raja market, New Market Station Rd, Fraser Road Area, Patna, Bihar 800001
+                </a>
               </div>
               <div className="pt-2">
                 <Link

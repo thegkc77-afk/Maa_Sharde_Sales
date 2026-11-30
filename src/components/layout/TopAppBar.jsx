@@ -14,14 +14,17 @@ export const TopAppBar = () => {
             <span>Free Shipping on Orders</span>
           </div>
           <span className="text-gray-600 hidden md:inline">|</span>
-          <div className="hidden md:flex items-center gap-1.5">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Maa+sharde+sales%2C+Raja+market%2C+New+Market+Station+Rd%2C+Fraser+Road+Area%2C+Patna%2C+Bihar+800001"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:flex items-center gap-1.5 hover:text-secondary transition-colors duration-150"
+          >
             <span className="material-symbols-outlined text-sm text-tertiary">
               location_on
             </span>
-            <span className="hover:text-secondary cursor-pointer transition-colors duration-150">
-              Store Locator
-            </span>
-          </div>
+            <span>Store Locator</span>
+          </a>
         </div>
 
         {/* Right: Info Links */}

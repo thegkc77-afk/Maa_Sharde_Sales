@@ -185,7 +185,14 @@ export const Contact = () => {
                 <span className="material-symbols-outlined text-secondary text-lg">location_on</span>
                 <div>
                   <p className="font-bold text-text-dark">Maa Sharde Sales & Plumbing Store</p>
-                  <p className="mt-1">Raja Market, Near Palika Hotel, Patna Station Road, Patna-800001, Bihar</p>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Maa+sharde+sales%2C+Raja+market%2C+New+Market+Station+Rd%2C+Fraser+Road+Area%2C+Patna%2C+Bihar+800001"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block hover:text-secondary hover:underline transition-colors"
+                  >
+                    Maa sharde sales, Raja market, New Market Station Rd, Fraser Road Area, Patna, Bihar 800001
+                  </a>
                 </div>
               </div>
 
