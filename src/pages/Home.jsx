@@ -8,10 +8,10 @@ import { BrandCard } from '../components/product/BrandCard'
 import { ProductCard } from '../components/product/ProductCard'
 import { Banner } from '../components/product/Banner'
 import { ComingSoonModal } from '../components/common/ComingSoonModal'
-import LeftHeroSection from '../assets/LeftHeroSection.png'
-import saleBannerBg from '../assets/sale_banner_photo_bg.png'
-import diyBannerAsset from '../assets/diy_banner_asset.png'
-import contractorBannerAsset from '../assets/contractor_banner_asset.png'
+import LeftHeroSection from '../assets/hero-plumbing.jpg'
+import saleBannerBg from '../assets/sale-blueprint.jpg'
+import diyBannerAsset from '../assets/banner-diy.jpg'
+import contractorBannerAsset from '../assets/banner-contractor.jpg'
 
 
 export const Home = () => {
@@ -41,7 +41,7 @@ export const Home = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Main Promo Banner (Spans 8 columns on desktop) */}
           <div className="lg:col-span-8 bg-white rounded-[20px] overflow-hidden p-6 sm:p-10 lg:p-12 relative flex flex-col justify-center text-text-dark min-h-[340px] sm:h-[480px] shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-gray-100/60">
-            <div className="max-w-[480px] relative z-10">
+            <div className="max-w-[480px] md:max-w-[52%] relative z-10">
               <span className="text-[#0F2C59] text-xs font-extrabold uppercase tracking-widest leading-none">
                 Top Quality Products
               </span>
@@ -77,12 +77,15 @@ export const Home = () => {
                 </button>
               </div>
             </div>
-            {/* Background Hero Image */}
-            <img
-              src={LeftHeroSection}
-              alt="Plumbing Supplies"
-              className="absolute right-0 bottom-0  h-full w-auto object-contain object-right pointer-events-none select-none z-0 opacity-20 md:opacity-100 block"
-            />
+            {/* Right-hand photo panel */}
+            <div className="absolute inset-y-0 right-0 w-full md:w-[42%] overflow-hidden pointer-events-none select-none z-0">
+              <img
+                src={LeftHeroSection}
+                alt="Plumbing supplies"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/55 md:via-white/5 to-transparent" />
+            </div>
           </div>
 
           {/* Secondary Flash Sale Banner (Spans 4 columns) */}
