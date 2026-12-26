@@ -1,7 +1,7 @@
-import bathroomDeptImg from '../assets/bathroom_department.png'
-import kitchenDeptImg from '../assets/kitchen_department.png'
-import pipesDeptImg from '../assets/pipes_department.png'
-import valvesDeptImg from '../assets/valves_department.png'
+import bathroomDeptImg from '../assets/departments/bathroom.jpg'
+import kitchenDeptImg from '../assets/departments/kitchen.jpg'
+import pipesDeptImg from '../assets/departments/pipes.jpg'
+import valvesDeptImg from '../assets/departments/valves.jpg'
 import { getProductImage } from './productImageMap'
 
 // 10 Kitchen Product Assets (Mapped via productImageMap)
@@ -52,7 +52,8 @@ const vTankSintex = getProductImage('TANK-SINTEX-1000L')
 const vTankConnector = getProductImage('FITT-BRASS-TANKNIP1')
 const vAngleValveHeavy = getProductImage('VALVE-ANGLE-STOP1')
 
-const waterHeaterFiltrationDeptImg = 'https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=800&q=80'
+import filtrationDeptImg from '../assets/departments/filtration.jpg'
+const waterHeaterFiltrationDeptImg = filtrationDeptImg
 
 export const categories = [
   { id: 'kitchen', name: 'Kitchen Faucets, Sinks & Plumbing', icon: 'kitchen', count: 10, image: kitchenDeptImg },
