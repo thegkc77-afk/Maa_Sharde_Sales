@@ -62,11 +62,11 @@ export const Banner = ({
 
       {/* Right: Graphic / image asset */}
       {imageSrc && (
-        <div className="w-full md:w-1/2 max-w-[280px] h-[160px] relative z-10 flex items-center justify-center">
+        <div className="w-full md:w-[42%] h-[170px] sm:h-[190px] relative z-10 overflow-hidden rounded-[12px] shadow-[0_10px_24px_rgba(0,0,0,0.18)]">
           <img
             src={imageSrc}
             alt=""
-            className="max-w-full max-h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)] rounded-[10px]"
+            className="w-full h-full object-cover"
             loading="lazy"
           />
         </div>
