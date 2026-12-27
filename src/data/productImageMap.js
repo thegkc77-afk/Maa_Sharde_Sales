@@ -346,9 +346,15 @@ export const productImageMap = {
  * @param {string} [providedSrc] Optional provided image URL
  * @returns {string} Image source path
  */
+const withBase = (path) => {
+  if (!path || path.startsWith('data:') || path.startsWith('http')) return path
+  const base = import.meta.env.BASE_URL || '/'
+  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
+}
+
 export function getProductImage(id, providedSrc) {
   if (id && productImageMap[id]) {
-    return productImageMap[id].image
+    return withBase(productImageMap[id].image)
   }
   // Try case-insensitive matching or clean lookup
   if (id) {
@@ -356,11 +362,11 @@ export function getProductImage(id, providedSrc) {
       (k) => k.toLowerCase() === id.toLowerCase()
     )
     if (key) {
-      return productImageMap[key].image
+      return withBase(productImageMap[key].image)
     }
   }
   if (providedSrc && !providedSrc.includes('unsplash.com')) {
-    return providedSrc
+    return withBase(providedSrc)
   }
   return DEFAULT_PRODUCT_PLACEHOLDER
 }
