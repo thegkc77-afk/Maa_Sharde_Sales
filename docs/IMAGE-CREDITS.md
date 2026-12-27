@@ -73,3 +73,65 @@ Before launch each needs a photo from the supplier or a studio shot:
 - Pipes: UPVC pipe, union, PTFE tape, solvent cement
 - Valves: foot valve, angle stop cock, check valve, tank connector
 - Filtration: RO system
+
+## Water tank range
+
+Each card uses the brand's own catalogue photograph for that model, downloaded from the brand's product page.
+
+| File | Brand / model | Source page | Image URL |
+| --- | --- | --- | --- |
+| `public/products/tanks/sintex-pure-1000.jpg` | Sintex Pure | https://www.sintexonline.com/water-tanks/sintex-pure-antimicrobial/ | https://www.sintexonline.com/consolepost/uploads/products/images/5636eaa4-de87-4bb2-811c-cd86d7fdfa04.png |
+| `public/products/tanks/sintex-titus-2000.jpg` | Sintex Titus | https://www.sintexonline.com/water-tanks/sintex-titus/ | https://www.sintexonline.com/consolepost/uploads/products/images/f61ba79e-e9a4-41c8-b7e6-a56d1b14b73c.png |
+| `public/products/tanks/sintex-neo-750.jpg` | Sintex Neo | https://www.sintexonline.com/water-tanks/sintex-neo/ | https://www.sintexonline.com/consolepost/uploads/products/images/d8c50b78-c481-4779-9f87-67526e245c31.png |
+| `public/products/tanks/sintex-hero-500.jpg` | Sintex Hero | https://www.sintexonline.com/water-tanks/sintex-hero/ | https://www.sintexonline.com/consolepost/uploads/products/images/eb4a3334-8aaa-440d-8599-4fd930022373.png |
+| `public/products/tanks/sintex-eterno-1500.jpg` | Sintex Eterno | https://www.sintexonline.com/water-tanks/sintex-eterno-water-tank/ | https://www.sintexonline.com/consolepost/uploads/products/images/36bd4ea5-539c-4486-b5ba-0dd1820848a3.png |
+| `public/products/tanks/supreme-siltank-1000.jpg` | Supreme Siltank | https://www.supreme.co.in/pipe/water-tanks/products/siltank-overhead-water-tanks-loft-tanks | https://www.supreme.co.in/uploads/images/ri8Uy1KLvE3lch9988M6NisXQ7tkxZ8xrYWlPSsF.jpg |
+| `public/products/tanks/supreme-ecosil-1500.jpg` | Supreme Ecosil | https://www.supreme.co.in/pipe/water-tanks/products/ecosil-overhead-water-tanks | https://www.supreme.co.in/uploads/images/pEiY3Bd7rnzp9WwEzSlbCemBYyMfaVRIofuM3sO1.jpg |
+| `public/products/tanks/supreme-weathershield-2000.jpg` | Supreme Weathershield | https://www.supreme.co.in/pipe/water-tanks/products/weathershield-premium-overhead-water-tanks | https://www.supreme.co.in/uploads/images/H3LazOhxm7g5UP1Abth8AvPJuPKiu7sipoAUVUAq.jpg |
+| `public/products/tanks/vectus-tenx-1000.jpg` | Vectus Ten-X | https://www.vectus.in/products/vectus-ten-x-water-tank | http://www.vectus.in/cdn/shop/files/Tenx1_1.webp?v=1791797579 |
+| `public/products/tanks/vectus-safe-750.jpg` | Vectus Safe | https://www.vectus.in/products/vectus-safe | http://www.vectus.in/cdn/shop/files/001-2_1.webp?v=1791806167 |
+| `public/products/tanks/vectus-ganga-2000.jpg` | Vectus Ganga Granito | https://www.vectus.in/products/ganga-granito-6-layers | http://www.vectus.in/cdn/shop/files/a-6ad0a66982d8f_cbb0478a-d595-4e04-bb8f-2dfdb02b62e8.webp?v=1792059432 |
+| `public/products/tanks/astral-cleo-1000.jpg` | Astral Cleo | https://www.astralpipes.com/water-tanks/cleo-four-layer-water-tank/ | https://www.astralpipes.com/wp-content/uploads/2023/03/235X250-07.png |
+| `public/products/tanks/astral-pio-500.jpg` | Astral Pio | https://www.astralpipes.com/water-tanks/pio/ | https://www.astralpipes.com/wp-content/uploads/2024/02/pio-tank.png |
+| `public/products/tanks/prayag-kea-1000.jpg` | Prayag Kea | https://prayagindia.com/wt-4ll-10-4-layer-puff-tank |  |
+| `public/products/tanks/penguin-triple-1000.jpg` | Penguin Triple Layer | https://penguintank.com/penguin-tank/triple-layer-tank/ | https://penguintank.com/wp-content/uploads/2025/08/Penguin-Triple-Layer-Tank.jpg |
+
+## Brand product photographs (catalogue cards)
+
+Product-card photographs taken from each manufacturer's own product pages, used at the
+owner's instruction in place of generic stock imagery so each card shows the actual part.
+Each was downloaded, cut to a white background and saved locally; the site references only
+the local files.
+
+| File | Card | Brand page | Image URL |
+| --- | --- | --- | --- |
+| `public/products/real/bath-faucet-basinmixer.jpg` | Single Lever Basin Mixer | https://www.jaquar.com/en/bath/faucets/jaquar-lyric-faucet-range/single-lever-basin-mixer | jaquar.com/images/thumbs/*_960.jpeg |
+| `public/products/real/bath-faucet-pillar.jpg` | Pillar Tap | https://www.jaquar.com/en/bath/faucets/jaquar-lyric-faucet-range/pillar-cock-lyric | https://www.jaquar.com/images/thumbs/0048113_pillar-cock_960.jpeg |
+| `public/products/real/bath-health-faucet.jpg` | Health Faucet / Bidet Spray | https://www.jaquar.com/en/bath/faucets/health-faucet | jaquar.com/images/thumbs/*_960.jpeg |
+| `public/products/real/bath-angle-cock.jpg` | Angle Stop Cock | https://www.jaquar.com/en/bath/faucets/angle-valve | jaquar.com/images/thumbs/*_960.jpeg |
+| `public/products/real/bath-bottle-trap.jpg` | Bottle Trap (chrome) | https://www.jaquar.com/en/allied-bathfittings-mechanisms/bottle-trap-ald-769l-300mm-190mm?Id=7471 | https://www.jaquar.com/images/thumbs/0072287_bottle-trap_960.jpeg |
+| `public/products/real/bath-shower-rain.jpg` | Overhead Rain Shower | https://www.jaquar.com/en/bath/showers/overhead-shower | jaquar.com/images/thumbs/*_960.jpeg |
+| `public/products/real/bath-shower-handheld.jpg` | Hand Shower | https://www.jaquar.com/en/bath/showers/hand-shower-single-flow/hand-shower-single-flow-95mm | https://www.jaquar.com/images/thumbs/0070772_hand-shower_960.jpeg |
+| `public/products/real/bath-diverter.jpg` | Concealed Diverter Body | https://www.jaquar.com/en/bath/shower-valves/diverters/ald-065-single-lever-diverter-top-button | https://www.jaquar.com/images/thumbs/0050750_concealed-body-for-single-lever-diverter-40mm-cartridge_960.jpeg |
+| `public/products/real/kitchen-soap-dispenser.jpg` | Soap Dispenser | https://www.jaquar.com/en/bath/accessories/soap-dispenser | jaquar.com/images/thumbs/*_960.jpeg |
+| `public/products/real/kitchen-faucet-pulldown.jpg` | Pull-Down Sink Mixer | https://www.jaquar.com/en/bath/faucets (Artize, Jaquar Group) | jaquar.com/images/thumbs/*_1000.jpeg |
+| `public/products/real/kitchen-waste-coupling.jpg` | Sink Waste Coupling | https://hindware.com/p/bath/32-mm-stainless-steel-waste-coupling-full-thread | https://hindwarestg.blob.core.windows.net/container1/products/515532.jpg |
+| `public/products/real/pipe-cpvc.jpg` | CPVC Pipe | https://www.astralpipes.com/plumbing-pipes-fittings/cpvc-pro-pipes/ | astralpipes.com/wp-content/uploads/* |
+| `public/products/real/pipe-upvc.jpg` | UPVC Pipe | https://www.astralpipes.com/plumbing-pipes-fittings/aquarius-upvc-pipes/ | astralpipes.com/wp-content/uploads/* |
+| `public/products/real/valve-y-strainer.jpg` | Y-Strainer | https://leadervalves.com/pn-6/101/p | https://leadervalves.com/images/product_images/gm-049-fig-62bc2455ddd2c194800342-thumb.png |
+| `public/products/real/valve-check.jpg` | Vertical Check Valve | https://leadervalves.com/pn-6/101/p | https://leadervalves.com/images/product_images/gm-052-fig-62bc2653747ec435322755-thumb.png |
+| `public/products/real/valve-foot.jpg` | Foot Valve | https://leadervalves.com/pn-6/101/p | https://leadervalves.com/images/product_images/gm-065-fig-62bc30f79fe41168354672-thumb.png |
+
+### Second pass (Hindware, Ashirvad, Supreme, Jaquar, Tata)
+
+| File | Card | Brand page | Image URL |
+| --- | --- | --- | --- |
+| `public/products/real/geyser.jpg` | Jaquar 25L vertical storage geyser | https://www.jaquar.com/en/jaquar-products/water-heaters-for-bathroom/electric-water-geysers/briza-vertical-manual-volume-15-ltr | https://www.jaquar.com/images/thumbs/0055906_briza-vertical-manual-volume-15-ltr_960.jpeg |
+| `public/products/real/kitchen-sink-single.jpg` | Single bowl SS kitchen sink | https://hindware.com/c/kitchen-appliances/sinks | hindwarestg.blob.core.windows.net/container1/products (Hindware sink range) |
+| `public/products/real/kitchen-sink-double.jpg` | Double bowl SS kitchen sink | https://hindware.com/c/kitchen-appliances/sinks | hindwarestg.blob.core.windows.net/container1/products (Hindware sink range) |
+| `public/products/real/kitchen-sink-quartz.jpg` | Quartz granite sink, matte black | https://hindware.com/c/kitchen-appliances/sinks | hindwarestg.blob.core.windows.net/container1/products (Hindware granite sink) |
+| `public/products/real/bath-floor-drain.jpg` | SS 304 square floor drain | https://hindware.com/p/bath/floor-drain-circular-square | https://hindwarestg.blob.core.windows.net/container1/products/519626.jpg |
+| `public/products/real/pipe-swr.jpg` | Ashirvad SWR push-fit drainage pipe | https://www.ashirvad.com/product/ashirvad-swr-pushfit-pipes/ | https://www.ashirvad.com/wp-content/uploads/2025/10/Ashirvad-SWR-Pushfit-Pipes.png |
+| `public/products/real/pipe-brass-elbow.jpg` | CPVC 90° elbow, brass female thread | https://www.supreme.co.in/pipe/plumbing/products/lifeline-c-pvc-hot-cold-water-system-cts-series/ | supreme.co.in/uploads/images (Supreme Lifeline CPVC fittings) |
+
+Still on generic stock imagery (no brand photograph found): Tata Pipes GI pipe, geyser/solar pressure-relief safety valve, brass water-tank nipple connector.
