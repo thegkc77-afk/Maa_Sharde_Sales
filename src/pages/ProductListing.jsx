@@ -93,7 +93,7 @@ export const ProductListing = () => {
         { label: 'Gate Valves', query: 'Gate' },
         { label: 'Check Valves (NRV)', query: 'Return' },
         { label: 'Float Valves', query: 'Float' },
-        { label: 'Water Tanks', query: 'Sintex' },
+        { label: 'Water Tanks', query: 'Overhead Water Tank' },
       ]
     }
     if (categoryId === 'filtration') {
