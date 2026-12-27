@@ -53,6 +53,7 @@ const vTankConnector = getProductImage('FITT-BRASS-TANKNIP1')
 const vAngleValveHeavy = getProductImage('VALVE-ANGLE-STOP1')
 
 import filtrationDeptImg from '../assets/departments/filtration.jpg'
+import { tankProducts } from './tankProducts'
 const waterHeaterFiltrationDeptImg = filtrationDeptImg
 
 export const categories = [
@@ -73,9 +74,13 @@ export const brands = [
   { id: 'supreme', name: 'Supreme', category: 'pipes', categoryTag: 'Total Piping Systems' },
   { id: 'leader', name: 'Leader Valves', category: 'valves', categoryTag: 'Industrial & Domestic Valves' },
   { id: 'sintex', name: 'Sintex', category: 'valves', categoryTag: 'Water Storage Tanks' },
+  { id: 'vectus', name: 'Vectus', category: 'valves', categoryTag: 'Water Storage Tanks' },
+  { id: 'astral', name: 'Astral', category: 'valves', categoryTag: 'Water Storage Tanks' },
+  { id: 'prayag', name: 'Prayag', category: 'valves', categoryTag: 'Water Storage Tanks' },
+  { id: 'penguin', name: 'Penguin', category: 'valves', categoryTag: 'Water Storage Tanks' },
 ]
 
-export const products = [
+const baseProducts = [
   // ==========================================
   // 1. KITCHEN PLUMBING & FIXTURES (10 ITEMS)
   // ==========================================
@@ -356,7 +361,7 @@ export const products = [
   },
   {
     id: 'BATH-FAUCET-MIX1',
-    title: 'Parryware Single Lever Hot & Cold Basin Mixer Faucet',
+    title: 'Chrome Basin Mixer',
     sku: 'PAR-BATH-MIX-SL',
     category: 'bathroom',
     brand: 'parryware',
@@ -1116,6 +1121,8 @@ export const products = [
     compatibleItems: ['KITCHEN-FAUCET-RO1', 'PIPE-CPVC-PRINCE1'],
   },
 ]
+
+export const products = [...baseProducts, ...tankProducts]
 
 export const reviews = [
   {

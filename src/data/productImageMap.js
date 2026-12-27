@@ -115,7 +115,7 @@ export const productImageMap = {
 
   'BATH-FAUCET-MIX1': {
     id: 'BATH-FAUCET-MIX1',
-    name: 'Parryware Single Lever Hot & Cold Basin Mixer Faucet',
+    name: 'Chrome Basin Mixer',
     image: '/products/real/bath-faucet-basinmixer.jpg',
     fallback: '/products/bathroom/faucet_basinmixer.svg',
   },
@@ -304,7 +304,7 @@ export const productImageMap = {
   'TANK-SINTEX-1000L': {
     id: 'TANK-SINTEX-1000L',
     name: 'Sintex 1000 Litre 4-Layer Antibacterial Overhead Water Tank',
-    image: '/products/real/tank-overhead.jpg',
+    image: '/products/tanks/sintex-pure-1000.jpg',
     fallback: '/products/valves/tank_sintex.svg',
   },
 
